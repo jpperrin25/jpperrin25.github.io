@@ -99,7 +99,11 @@ for project in PROJECTS:
  if project['slug'] == 'chocolatine':
   project['repo'] = GITHUB+'/chocolatine-source'
   project['next'] = 'Compléter le workflow et vérifier ses scénarios de réussite et d’échec. Les dépôts source et miroir sont consultables ci-dessous.'
- if project['slug'] == 'jobboard': project['repo'] = None  # Deployment and public source still pending.
+ if project['slug'] == 'jobboard':
+  project['repo'] = None
+  project['demo'] = 'https://jobboard-jpperrin25.onrender.com/'
+  project['state'] = 'Démonstration en ligne'
+  project['next'] = 'La démonstration est accessible en ligne pour découvrir les parcours de l’application.'
  if project['slug'] == 'popeye': project['next'] = 'Le dépôt public rassemble le code, la configuration et le parcours de démarrage documenté.'
 for pool in POOLS:
  pool['next'] = 'Retrouvez ci-dessous les journées disponibles sur GitHub, avec leur code ou leur documentation.'
@@ -143,10 +147,14 @@ def art(p, prefix, large=False):
   return '<div class="project-art art-popeye" role="img" aria-label="Chaîne des services de vote"><div class="blueprint-top"><span>POPEYE</span><span>APPLICATION DISTRIBUÉE</span></div><div class="service-flow"><span>Poll</span><span>Redis</span><span>Worker</span><span>PostgreSQL</span><span>Result</span></div><span class="art-caption">Un vote. Cinq services. Un environnement.</span></div>'
  return '<div class="project-art art-fridge" role="img" aria-label="Les trois dimensions de l’étude de faisabilité"><div class="blueprint-top"><span>SMART FRIDGE</span><span>ÉTUDE D’OPPORTUNITÉ</span></div><div class="fridge-mark"><span>Besoin</span><span>Faisabilité</span><span>Viabilité</span></div><span class="art-caption">Cadrer avant de construire.</span></div>'
 
+def demo_button(p):
+ return f'<a class="button" href="{escape(p["demo"],quote=True)}">Voir la démo JobBoard</a>' if p.get('demo') else ''
+
 def project_card(p,prefix,level=3,pool=False):
  route = ('piscine-' if pool else 'projet-') + p['slug']
  url = f'{prefix}html/{route}.html'
- return f'<article class="project-card" data-project-category="{p["category"]}" data-reveal><a class="project-image-link" href="{url}" aria-label="Explorer {escape(p["name"],quote=True)}">{art(p,prefix)}</a><div class="project-copy"><p class="eyebrow">{p["label"]}</p><h{level}><a href="{url}">{p["name"]}</a></h{level}><p>{p["description"]}</p><p class="project-state">{p["state"]}</p>{tags(p["stack"][:4])}<a class="text-link" href="{url}">Explorer {p["name"]}</a></div></article>'
+ demo = f'<div class="actions">{demo_button(p)}</div>' if p.get('demo') else ''
+ return f'<article class="project-card" data-project-category="{p["category"]}" data-reveal><a class="project-image-link" href="{url}" aria-label="Explorer {escape(p["name"],quote=True)}">{art(p,prefix)}</a><div class="project-copy"><p class="eyebrow">{p["label"]}</p><h{level}><a href="{url}">{p["name"]}</a></h{level}><p>{p["description"]}</p><p class="project-state">{p["state"]}</p>{tags(p["stack"][:4])}<a class="text-link" href="{url}">Explorer {p["name"]}</a>{demo}</div></article>'
 
 def cta(prefix):
  return f'<section class="contact-banner wrap" data-reveal><div><p class="eyebrow">La suite se construit ensemble</p><h2>Un besoin concret.<br>Une conversation pour commencer.</h2></div><a class="button" href="{prefix}html/contact.html">Parlons de votre opportunité</a></section>'
@@ -215,6 +223,7 @@ def case(p,prefix,pool=False):
  back_label = 'Toutes les piscines' if pool else 'Tous les projets'
  if pool or (not p['repo'] and p['slug'] in ('popeye','chocolatine','jobboard')):
   link = '<a class="text-link" href="#repositories-title">Explorer les dépôts des journées</a>' if pool else '<p class="small-note">Démonstration en préparation. Le code source reste privé pour le moment.</p>'
+ if p.get('demo'): link = demo_button(p)
  return f'''<header class="case-heading wrap"><a class="back-link" href="{prefix}html/{back}.html">{back_label}</a><p class="eyebrow">{p['label']}</p><h1>{p['name']}</h1><p class="lead">{p['title']}</p><div class="case-meta"><span class="project-state">{p['state']}</span>{tags(p['stack'])}</div></header><div class="wrap case-cover">{art(p,prefix,True)}</div><section class="wrap case-body section-top"><div><p class="eyebrow">Le point de départ</p><h2>Un besoin à comprendre.</h2><p>{p['need']}</p><div class="actions">{link}</div></div><div class="case-sections"><article data-reveal><h2>Le travail engagé</h2><ul class="content-list">{''.join('<li>'+item+'</li>' for item in p['work'])}</ul></article><article data-reveal><h2>Ce que ce projet m’apporte</h2><p>{p['lesson']}</p></article><article data-reveal><h2>La prochaine étape</h2><p>{p['next']}</p></article></div></section>{repositories(p,prefix,pool)}{cta(prefix)}'''
 
 def contact(prefix):
