@@ -300,3 +300,23 @@ div.art-jobboard, div.art-popeye, div.art-fridge { padding: 1.5rem; display: fle
   object-fit: contain;
   height: calc(100% - 2rem);
 }
+
+/* V3.9 — images and text lead to the same project or pool case page. */
+.project-image-link { display: block; border-radius: .4rem; text-decoration: none; }
+.project-image-link:focus-visible { outline: 3px solid var(--gold); outline-offset: 6px; }
+@media (min-width: 62.01rem) { .site-header nav { gap: 1.05rem; } .nav-wrap { gap: 1.25rem; } }
+
+/* V3.10 — repository collection, readable on every screen. */
+.repository-intro { max-width: 46rem; margin-top: 1.25rem; color: var(--muted); }
+.repository-count { flex-shrink: 0; color: var(--gold); border: 1px solid var(--line); border-radius: 2rem; padding: .5rem 1rem; }
+.repository-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.repository-card { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: 1.75rem; background: var(--surface); border: 1px solid var(--line); border-radius: .4rem; text-decoration: none; }
+.repository-platform { color: var(--gold); font-size: .875rem; }
+.repository-card h3 { margin: .8rem 0; font-size: 1.5rem; }
+.repository-card p { color: var(--muted); margin: 0 0 1.25rem; }
+.repository-name { font-family: monospace; font-size: .875rem; overflow-wrap: anywhere; color: var(--muted); margin-top: auto; }
+.repository-action { display: inline-block; color: var(--gold); margin-top: 1rem; text-decoration: underline; text-underline-offset: .3em; }
+.repository-card:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (hover: hover) { .repository-card:hover { border-color: var(--gold); background: var(--surface-deep); } }
+@media (prefers-reduced-motion: no-preference) { .repository-card { transition: border-color .2s ease, background-color .2s ease; } }
+@media (max-width: 45rem) { .repository-grid { grid-template-columns: 1fr; } .repository-card { padding: 1.4rem; } }

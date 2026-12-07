@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LINKEDIN = 'https://www.linkedin.com/in/jean-philippe-perrin-28353a93/'
 GITHUB = 'https://github.com/jpperrin25'
 EMAIL = 'jean-philippe1.perrin@epitech.eu'
-NAV = [('index','Accueil'),('a-propos','À propos'),('experience','Expérience'),('competences','Compétences'),('projets','Projets'),('contact','Contact')]
+NAV = [('index','Accueil'),('a-propos','À propos'),('experience','Expérience'),('competences','Compétences'),('projets','Projets'),('piscine-epitech','Piscine Epitech'),('contact','Contact')]
 PROJECTS = [
  dict(slug='jobboard',name='Jobboard',category='web',label='Web · Projet en équipe',state='Développé · Déploiement à préparer',stack=['PHP','Symfony','PostgreSQL','Docker'],image='jobboard-v33.webp',
  title='Un recrutement plus lisible, des deux côtés.',
@@ -37,13 +37,13 @@ PROJECTS = [
  work=['Structuration du projet Java / LibGDX et des systèmes de jeu.','Travail sur le gameplay, les collisions, les sprites et les séquences d’animation.','Expérimentation d’un workflow assisté par IA pour préparer, extraire et classer des assets.'],
  lesson='Le temps réel impose de penser autrement : événements, états, ressources et performances doivent fonctionner ensemble.',
  next='Consolider les mécaniques et assembler des scènes jouables. Le visuel de présentation exprime l’intention du projet.',repo=None),
- dict(slug='popeye',name='Popeye',category='infra',label='DevOps · Projet en équipe',state='Cinq services intégrés',stack=['Docker Compose','Python','Java','Node.js','Redis','PostgreSQL'],image='popeye-v33.webp',
+ dict(slug='popeye',name='Popeye',category='infra',label='DevOps · Projet en équipe',state='Cinq services intégrés',stack=['Docker Compose','Python','Java','Node.js','Redis','PostgreSQL'],image='popeye-v39.webp',
  title='Faire fonctionner les services ensemble.',
  description='La conteneurisation d’une application de vote distribuée, depuis le vote jusqu’à l’affichage des résultats.',
  need='Assembler des services de langages différents et rendre leur exécution reproductible dans un environnement commun.',
  work=['Intégration de Poll, Redis, Worker Java, PostgreSQL et Result.','Travail sur la conteneurisation, les échanges entre services et les dépendances de démarrage.','Contribution au service PostgreSQL et à la documentation du projet collectif.'],
  lesson='Popeye me fait relier développement et exploitation : un service doit être configurable, observable et compréhensible pour l’équipe.',
- next='Poursuivre les vérifications d’intégration et la consolidation des procédures d’exécution.',repo=None),
+ next='Finaliser la présentation publique du dépôt et y rendre le parcours de démarrage facilement consultable.',repo=None),
  dict(slug='orpheus',name='ORPHEUS AI',category='ia',label='IA · Architecture & recherche',state='Étude & conception',stack=['Python envisagé','FastAPI','Pydantic','MCP','API'],image='orpheus-v35.webp',
  title='Orchestrer l’IA avec méthode.',
  description='Une étude d’environnement d’ingénierie augmenté par l’IA : agents, outils, mémoire, permissions et vérification.',
@@ -60,20 +60,93 @@ PROJECTS = [
  next='Consolider les éléments de faisabilité et la revue Go / No-Go. Le projet ne vise pas la fabrication d’un réfrigérateur réel.',repo=GITHUB+'/smart-fridge'),
 ]
 
+PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',label='DevOps · Intégration continue',state='En cours de réalisation',stack=['GitHub Actions','YAML','Git','CI'],image='chocolatine-v39.webp',
+ title='Automatiser pour vérifier plus régulièrement.',
+ description='Un projet pédagogique pour construire un workflow d’intégration continue avec GitHub Actions et automatiser les vérifications d’un dépôt.',
+ need='Faire exécuter des tâches reproductibles à chaque évolution du code et rendre leur résultat visible dans GitHub.',
+ work=['Mise en place de premiers workflows GitHub Actions : déclenchement, taille du dépôt et mirroring.','Préparation d’une chaîne de vérifications pour le projet Chocolatine.','Organisation des jobs, des conditions d’exécution et de la configuration YAML.'],
+ lesson='Ce travail me fait aborder la qualité comme un processus : décider ce qui doit être contrôlé, quand et avec quel résultat attendu.',
+ next='Compléter le workflow, vérifier les scénarios de réussite et d’échec, puis ajouter le lien du dépôt public.',repo=None))
+
+POOLS = [
+ dict(slug='web',name='Piscine Web',category='web',label='Epitech · Développement web',state='Apprentissages & exercices',stack=['HTML','CSS','JavaScript','PHP'],image='piscine-web-v39.webp',
+ title='De la structure d’une page à ses interactions.',
+ description='Une progression par exercices pour construire des pages, les mettre en forme et leur apporter des comportements en JavaScript.',
+ need='Comprendre les bases du Web en pratiquant : structure, présentation, interactions et échanges côté serveur.',
+ work=['Structuration de pages avec HTML et mise en forme avec CSS.','Manipulation du DOM, événements et logique en JavaScript.','Découverte de PHP et des échanges entre navigateur et serveur.'],
+ lesson='Ces exercices constituent le socle que je réutilise dans mes interfaces et mes projets web, en renforçant progressivement lisibilité et organisation.',
+ next='Rassembler les exercices dans les dépôts publics et ajouter ici leurs liens.',repo=None),
+ dict(slug='java',name='Piscine Java',category='logiciel',label='Epitech · Programmation Java',state='Apprentissages & exercices',stack=['Java','POO','Interfaces','Collections'],image='piscine-java-v39.webp',
+ title='Structurer la logique, au-delà d’un script.',
+ description='Une immersion dans Java et la programmation orientée objet, avec des exercices progressifs pour organiser les responsabilités du code.',
+ need='Passer d’une suite d’instructions à des objets et des contrats qui rendent le code plus compréhensible et réutilisable.',
+ work=['Pratique des classes, de l’encapsulation, de l’héritage et du polymorphisme.','Utilisation d’interfaces, de collections et de génériques.','Approfondissement progressif de l’organisation du code et de la gestion des erreurs.'],
+ lesson='La piscine Java nourrit ma façon de découper un problème et de relier les composants, des exercices jusqu’aux projets Java.',
+ next='Organiser les dépôts des différentes journées et ajouter leurs liens publics.',repo=None),
+ dict(slug='sysadmin',name='Piscine SysAdmin',category='infra',label='Epitech · Systèmes & réseaux',state='Laboratoires & exercices',stack=['Linux','Debian','VirtualBox','Réseaux'],image='piscine-sysadmin-v39.webp',
+ title='Comprendre l’environnement qui fait tourner le code.',
+ description='Des laboratoires sur machines virtuelles pour pratiquer Linux, la configuration réseau et l’administration des services.',
+ need='Comprendre comment une machine, ses services et son réseau sont configurés avant d’y faire fonctionner une application.',
+ work=['Préparation de machines virtuelles Debian et pratique de l’environnement Linux.','Configuration d’un laboratoire client et passerelle, avec DNS et DHCP.','Documentation des manipulations et vérification de la communication entre les machines.'],
+ lesson='Ces laboratoires me font relier les commandes et la configuration à leurs effets concrets sur le réseau et les services.',
+ next='Consolider les comptes rendus des laboratoires et ajouter les dépôts publics correspondants.',repo=None),
+]
+
+# Public destinations verified against GitHub on 7 December 2026.
+for project in PROJECTS:
+ if project['slug'] == 'popeye': project['repo'] = GITHUB+'/popeye'
+ if project['slug'] == 'metroidvania': project['repo'] = GITHUB+'/2d-game'
+ if project['slug'] == 'chocolatine':
+  project['repo'] = GITHUB+'/chocolatine-source'
+  project['next'] = 'Compléter le workflow et vérifier ses scénarios de réussite et d’échec. Les dépôts source et miroir sont consultables ci-dessous.'
+ if project['slug'] == 'jobboard': project['repo'] = None  # Deployment and public source still pending.
+ if project['slug'] == 'popeye': project['next'] = 'Le dépôt public rassemble le code, la configuration et le parcours de démarrage documenté.'
+for pool in POOLS:
+ pool['next'] = 'Retrouvez ci-dessous les journées disponibles sur GitHub, avec leur code ou leur documentation.'
+
+POOL_REPOS = {
+ 'web': [(f'Journée {day:02d}', f'web-pool-day{day:02d}', 'Exercices et code de la journée.') for day in [1,2,3,6,7,8,9,10]],
+ 'java': [(f'Journée {day:02d}', f'javapoold{day:02d}', 'Pratique de Java et progression par exercices.') for day in range(1,11)],
+ 'sysadmin': [
+  ('Journée 01 · Debian & accès', 'nsapoold01', 'Installation, comptes, SSH, Fail2ban et pare-feu.'),
+  ('Journée 02 · Réseau', 'nsapoold02', 'Passerelle, DHCP, DNS, routage et NAT.'),
+  ('Journée 03 · Serveur web', 'nsapoold03', 'Apache, PHP, MariaDB et installation des services.'),
+  ('Journée 04 · Infrastructure', 'nsapoold04', 'Backend Symfony, accès protégés, HTTPS et sauvegardes.'),
+  ('Journée 05 · Vers Ansible', 'nsapoold05', 'Laboratoire préparé ; automatisation Ansible à poursuivre.'),
+ ],
+}
+
+def repositories(p, prefix, pool=False):
+ if pool:
+  repos = POOL_REPOS[p['slug']]
+  title = 'Les journées, dans le code.'
+  intro = 'Explorez les exercices et les comptes rendus disponibles. Chaque carte ouvre le dépôt de la journée.'
+  if p['slug'] == 'sysadmin': intro = 'Les README présentent les manipulations et les vérifications de chaque laboratoire. Les machines virtuelles ne sont pas publiées.'
+ else:
+  repos = [(p['name'], p['repo'].removeprefix(GITHUB+'/'), 'Code source et documentation du projet.')] if p['repo'] else []
+  if p['slug'] == 'chocolatine': repos = [('Dépôt source', 'chocolatine-source', 'Les workflows et leur configuration.'), ('Dépôt miroir', 'chocolatine-mirror', 'La destination du mirroring du dépôt source.')]
+  title = 'Explorer le projet sur GitHub.'
+  intro = 'Retrouvez le code et la documentation pour prolonger la découverte du projet.'
+ if not repos: return ''
+ cards = ''.join(f'<a class="repository-card" href="{GITHUB}/{escape(repo,quote=True)}"><span class="repository-platform">GitHub · dépôt public</span><h3>{escape(label)}</h3><p>{escape(desc)}</p><span class="repository-name">jpperrin25 / {escape(repo)}</span><span class="repository-action">Consulter le dépôt</span></a>' for label,repo,desc in repos)
+ return f'<section class="wrap section repository-section" aria-labelledby="repositories-title"><div class="section-title" data-reveal><div><p class="eyebrow">Du parcours aux sources</p><h2 id="repositories-title">{title}</h2><p class="repository-intro">{intro}</p></div><span class="repository-count">{len(repos)} dépôt{"s" if len(repos)>1 else ""}</span></div><div class="repository-grid">{cards}</div></section>'
+
 def tags(values):
  return '<ul class="tags" aria-label="Technologies et domaines">'+''.join('<li>'+escape(x)+'</li>' for x in values)+'</ul>'
 
 def art(p, prefix, large=False):
  if p['image']:
-  return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp")) else 270 if p["slug"]=="pilotis" else 320 if p["slug"]=="site-praticienne" else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
+  return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp", "-v39.webp")) else 270 if p["slug"]=="pilotis" else 320 if p["slug"]=="site-praticienne" else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
  if p['slug']=='jobboard':
   return '<div class="project-art art-jobboard" role="img" aria-label="Schéma du parcours de recrutement"><div class="blueprint-top"><span>JOBBOARD</span><span>PARCOURS UTILISATEURS</span></div><div class="jobboard-mark">Des profils.<br>Des opportunités.</div><div class="role-flow"><span>Candidat</span><span>Offre</span><span>Recruteur</span></div><span class="art-caption">Application Symfony · PostgreSQL</span></div>'
  if p['slug']=='popeye':
   return '<div class="project-art art-popeye" role="img" aria-label="Chaîne des services de vote"><div class="blueprint-top"><span>POPEYE</span><span>APPLICATION DISTRIBUÉE</span></div><div class="service-flow"><span>Poll</span><span>Redis</span><span>Worker</span><span>PostgreSQL</span><span>Result</span></div><span class="art-caption">Un vote. Cinq services. Un environnement.</span></div>'
  return '<div class="project-art art-fridge" role="img" aria-label="Les trois dimensions de l’étude de faisabilité"><div class="blueprint-top"><span>SMART FRIDGE</span><span>ÉTUDE D’OPPORTUNITÉ</span></div><div class="fridge-mark"><span>Besoin</span><span>Faisabilité</span><span>Viabilité</span></div><span class="art-caption">Cadrer avant de construire.</span></div>'
 
-def project_card(p,prefix,level=3):
- return f'<article class="project-card" data-project-category="{p["category"]}" data-reveal>{art(p,prefix)}<div class="project-copy"><p class="eyebrow">{p["label"]}</p><h{level}><a href="{prefix}html/projet-{p["slug"]}.html">{p["name"]}</a></h{level}><p>{p["description"]}</p><p class="project-state">{p["state"]}</p>{tags(p["stack"][:4])}<a class="text-link" href="{prefix}html/projet-{p["slug"]}.html">Explorer {p["name"]}</a></div></article>'
+def project_card(p,prefix,level=3,pool=False):
+ route = ('piscine-' if pool else 'projet-') + p['slug']
+ url = f'{prefix}html/{route}.html'
+ return f'<article class="project-card" data-project-category="{p["category"]}" data-reveal><a class="project-image-link" href="{url}" aria-label="Explorer {escape(p["name"],quote=True)}">{art(p,prefix)}</a><div class="project-copy"><p class="eyebrow">{p["label"]}</p><h{level}><a href="{url}">{p["name"]}</a></h{level}><p>{p["description"]}</p><p class="project-state">{p["state"]}</p>{tags(p["stack"][:4])}<a class="text-link" href="{url}">Explorer {p["name"]}</a></div></article>'
 
 def cta(prefix):
  return f'<section class="contact-banner wrap" data-reveal><div><p class="eyebrow">La suite se construit ensemble</p><h2>Un besoin concret.<br>Une conversation pour commencer.</h2></div><a class="button" href="{prefix}html/contact.html">Parlons de votre opportunité</a></section>'
@@ -94,8 +167,8 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=3.8">
-  <script type="module" src="{prefix}script.js?v=3.8"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=3.10">
+  <script type="module" src="{prefix}script.js?v=3.10"></script>
 </head>
 <body>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -111,7 +184,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
 '''
 
 def home(prefix):
- return f'''<section class="home-hero wrap"><div class="hero-eyebrow"><p class="eyebrow">Développement web & logiciel</p><span class="location">Rennes · Bretagne</span></div><h1>Le sens du terrain.<br><em>La force du code.</em></h1><p class="hero-intro">Je suis Jean-Philippe Perrin, développeur en formation chez Epitech. Je relie plus de dix ans d’expérience métier à la conception d’applications web, de logiciels et d’outils utiles.</p><div class="hero-actions"><a class="button" href="{prefix}html/projets.html">Découvrir mes projets</a><a class="button button-quiet" href="{prefix}html/contact.html">Me contacter</a></div><div class="hero-bottom"><p><strong>Une alternance pour construire la suite.</strong><br>Dès le 21 décembre 2026 · 3 semaines en entreprise / 1 semaine en formation</p><a class="text-link" href="{prefix}html/a-propos.html">Découvrir mon parcours</a></div></section>
+ return f'''<section class="home-hero wrap"><div class="hero-eyebrow"><p class="eyebrow">Développement web & logiciel</p><span class="location">Rennes · Bretagne</span></div><h1>Le sens du terrain.<br><em>La force du code.</em></h1><p class="hero-intro">Je suis Jean-Philippe Perrin, développeur en formation MSc chez Epitech. Je relie plus de dix ans d’expérience métier à la conception d’applications web, de logiciels et d’outils utiles.</p><div class="hero-actions"><a class="button" href="{prefix}html/projets.html">Découvrir mes projets</a><a class="button button-quiet" href="{prefix}html/contact.html">Me contacter</a></div><div class="hero-bottom"><p><strong>Une alternance pour construire la suite.</strong><br>Dès le 21 décembre 2026 · 3 semaines en entreprise / 1 semaine en formation</p><a class="text-link" href="{prefix}html/a-propos.html">Découvrir mon parcours</a></div></section>
  <section class="section wrap" aria-labelledby="selected-title"><div class="section-title" data-reveal><div><p class="eyebrow">Du besoin à la réalisation</p><h2 id="selected-title">Des projets qui racontent<br>ma façon de travailler.</h2></div><a class="text-link" href="{prefix}html/projets.html">Tous les projets</a></div><div class="projects-grid">{''.join(project_card(p,prefix) for p in PROJECTS[:2])}</div></section>
  <section class="approach-section section" aria-labelledby="approach-title"><div class="wrap approach-layout"><div data-reveal><p class="eyebrow">Une méthode qui se construit</p><h2 id="approach-title">Comprendre avant de coder.<br>Vérifier avant de livrer.</h2><p>Mon expérience m’a appris à poser les bonnes questions. Mes projets m’apprennent à les traduire en données, en interfaces et en logiciels.</p><a class="text-link" href="{prefix}html/competences.html">Mes compétences en pratique</a></div><ol class="approach-list"><li data-reveal><span>Comprendre</span><p>Partir des usages et des contraintes du terrain.</p></li><li data-reveal><span>Structurer</span><p>Organiser les données, les responsabilités et les parcours.</p></li><li data-reveal><span>Construire & vérifier</span><p>Développer, tester, documenter et améliorer.</p></li></ol></div></section>
  <section class="section wrap about-preview" data-reveal><img src="{prefix}assets/portrait.jpg" alt="Jean-Philippe Perrin" width="600" height="800" loading="lazy"><div><p class="eyebrow">Une nouvelle expertise. Une expérience déjà solide.</p><h2>Je change de métier.<br>Je garde mon exigence.</h2><p>Hôtellerie, restauration, événementiel : j’ai appris à prendre des responsabilités, coordonner et garder le cap. Aujourd’hui, je mets cette même énergie dans le développement.</p><a class="text-link" href="{prefix}html/experience.html">Ce que le terrain m’a appris</a></div></section>{cta(prefix)}'''
@@ -131,22 +204,30 @@ def skills(prefix):
  return content+f'</div><p class="skills-footnote">Ces technologies reflètent mes apprentissages et mes mises en pratique. Leur niveau dépend du projet ; mes fiches précisent ce qui est réalisé, en développement ou envisagé.</p></div>{cta(prefix)}'
 
 def projects(prefix):
- return heading('Projets','Des idées.<br>Du code. <em>Des usages.</em>','Des projets pédagogiques et personnels pour explorer le développement, les données, l’infrastructure et la conception de solutions métier.')+f'''<section class="wrap section-top" aria-label="Catalogue des projets"><div class="project-filters" data-project-filters hidden><span>Explorer par domaine</span><div class="filter-buttons">{''.join(f'<button type="button" data-project-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','Tous'),('web','Web & Full Stack'),('logiciel','Logiciel'),('infra','DevOps'),('metier','Métier'),('ia','IA')])}</div></div><p class="filter-status" data-filter-status role="status" aria-live="polite">7 projets à découvrir</p><div class="projects-grid">{''.join(project_card(p,prefix,2) for p in PROJECTS)}</div></section>{cta(prefix)}'''
+ return heading('Projets','Des idées.<br>Du code. <em>Des usages.</em>','Des projets pédagogiques et personnels pour explorer le développement, les données, l’infrastructure et la conception de solutions métier.')+f'''<section class="wrap section-top" aria-label="Catalogue des projets"><div class="project-filters" data-project-filters hidden><span>Explorer par domaine</span><div class="filter-buttons">{''.join(f'<button type="button" data-project-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','Tous'),('web','Web & Full Stack'),('logiciel','Logiciel'),('infra','DevOps'),('metier','Métier'),('ia','IA')])}</div></div><p class="filter-status" data-filter-status role="status" aria-live="polite">{len(PROJECTS)} projets à découvrir</p><div class="projects-grid">{''.join(project_card(p,prefix,2) for p in PROJECTS)}</div></section>{cta(prefix)}'''
 
-def case(p,prefix):
+def piscine(prefix):
+ return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
+
+def case(p,prefix,pool=False):
  link=f'<a class="button button-quiet" href="{p["repo"]}">Consulter le dépôt GitHub</a>' if p['repo'] else f'<a class="button button-quiet" href="{prefix}html/contact.html">Échanger sur ce projet</a>'
- return f'''<header class="case-heading wrap"><a class="back-link" href="{prefix}html/projets.html">Tous les projets</a><p class="eyebrow">{p['label']}</p><h1>{p['name']}</h1><p class="lead">{p['title']}</p><div class="case-meta"><span class="project-state">{p['state']}</span>{tags(p['stack'])}</div></header><div class="wrap case-cover">{art(p,prefix,True)}</div><section class="wrap case-body section-top"><div><p class="eyebrow">Le point de départ</p><h2>Un besoin à comprendre.</h2><p>{p['need']}</p><div class="actions">{link}</div></div><div class="case-sections"><article data-reveal><h2>Le travail engagé</h2><ul class="content-list">{''.join('<li>'+item+'</li>' for item in p['work'])}</ul></article><article data-reveal><h2>Ce que ce projet m’apporte</h2><p>{p['lesson']}</p></article><article data-reveal><h2>La prochaine étape</h2><p>{p['next']}</p></article></div></section>{cta(prefix)}'''
+ back = 'piscine-epitech' if pool else 'projets'
+ back_label = 'Toutes les piscines' if pool else 'Tous les projets'
+ if pool or (not p['repo'] and p['slug'] in ('popeye','chocolatine','jobboard')):
+  link = '<a class="text-link" href="#repositories-title">Explorer les dépôts des journées</a>' if pool else '<p class="small-note">Démonstration en préparation. Le code source reste privé pour le moment.</p>'
+ return f'''<header class="case-heading wrap"><a class="back-link" href="{prefix}html/{back}.html">{back_label}</a><p class="eyebrow">{p['label']}</p><h1>{p['name']}</h1><p class="lead">{p['title']}</p><div class="case-meta"><span class="project-state">{p['state']}</span>{tags(p['stack'])}</div></header><div class="wrap case-cover">{art(p,prefix,True)}</div><section class="wrap case-body section-top"><div><p class="eyebrow">Le point de départ</p><h2>Un besoin à comprendre.</h2><p>{p['need']}</p><div class="actions">{link}</div></div><div class="case-sections"><article data-reveal><h2>Le travail engagé</h2><ul class="content-list">{''.join('<li>'+item+'</li>' for item in p['work'])}</ul></article><article data-reveal><h2>Ce que ce projet m’apporte</h2><p>{p['lesson']}</p></article><article data-reveal><h2>La prochaine étape</h2><p>{p['next']}</p></article></div></section>{repositories(p,prefix,pool)}{cta(prefix)}'''
 
 def contact(prefix):
  return heading('Contact','Une opportunité ?<br><em>Parlons-en.</em>','Développement web ou logiciel, DevOps, data ou projet métier : je souhaite rejoindre une équipe où apprendre, contribuer et construire des solutions concrètes.')+f'''<section class="wrap contact-layout section-top"><div class="contact-info"><h2>Échangeons directement.</h2><dl class="contact-details"><div><dt>E-mail</dt><dd><a href="mailto:{EMAIL}">{EMAIL}</a></dd></div><div><dt>Téléphone</dt><dd><a href="tel:+33680132515">+33 6 80 13 25 15</a></dd></div><div><dt>Localisation</dt><dd>Rennes · Bretagne<br>Mobilité à étudier selon l’opportunité</dd></div></dl><div class="availability"><p class="eyebrow">Recherche d’alternance</p><p><strong>Dès le 21 décembre 2026</strong><br>3 semaines en entreprise<br>1 semaine en formation</p><p>Pré-MSc Informatique · Epitech Rennes</p></div><div class="social-links"><a class="text-link" href="{LINKEDIN}">Mon profil LinkedIn</a><a class="text-link" href="{GITHUB}">Mon GitHub</a></div></div><form class="contact-form" action="mailto:{EMAIL}" method="post" enctype="text/plain" data-contact-form data-recipient="{EMAIL}"><h2>Ou laissez-moi un message.</h2><p class="form-intro">Remplissez les champs puis préparez votre e-mail. Votre messagerie s’ouvrira avec le message renseigné ; vous devrez ensuite l’envoyer. Les champs marqués d’un astérisque sont obligatoires.</p><div class="form-row"><div class="field"><label for="name">Votre nom <span aria-hidden="true">*</span></label><input id="name" name="name" autocomplete="name" required maxlength="120"></div><div class="field"><label for="company">Entreprise <span class="optional">(facultatif)</span></label><input id="company" name="company" autocomplete="organization" maxlength="160"></div></div><div class="field"><label for="email">Votre e-mail <span aria-hidden="true">*</span></label><input id="email" name="email" type="email" autocomplete="email" required maxlength="254"></div><div class="field"><label for="subject">Objet <span aria-hidden="true">*</span></label><select id="subject" name="subject" required><option value="">Sélectionnez un sujet</option><option>Opportunité d’alternance</option><option>Échange sur un projet</option><option>Autre prise de contact</option></select></div><div class="field"><label for="message">Votre message <span aria-hidden="true">*</span></label><textarea id="message" name="message" rows="6" required minlength="10" maxlength="2000" aria-describedby="message-help"></textarea><p id="message-help" class="field-help">Présentez votre opportunité ou votre question en quelques mots (2 000 caractères maximum).</p></div><p class="privacy-note">Le message est préparé sur votre appareil, sans service d’envoi tiers. Vous pouvez aussi utiliser le lien e-mail direct.</p><button class="button" type="submit">Préparer mon e-mail</button><p class="form-status" role="status" aria-live="polite" data-form-status></p><noscript><p>Le formulaire utilise votre messagerie. Vous pouvez aussi utiliser le lien e-mail direct.</p></noscript></form></section>'''
 
-BUILDERS={'index':home,'a-propos':about,'experience':experience,'competences':skills,'projets':projects,'contact':contact}
+BUILDERS={'index':home,'a-propos':about,'experience':experience,'competences':skills,'projets':projects,'piscine-epitech':piscine,'contact':contact}
 DESCRIPTIONS={
- 'index':'Jean-Philippe Perrin, développeur en formation chez Epitech Rennes. Projets web, Java, données et DevOps. Alternance dès le 21 décembre 2026.',
+ 'index':'Jean-Philippe Perrin, développeur en formation MSc chez Epitech Rennes. Projets web, Java, données et DevOps. Alternance dès le 21 décembre 2026.',
  'a-propos':'Du terrain à la technologie : le parcours de Jean-Philippe Perrin, étudiant en Pré-MSc Informatique chez Epitech Rennes.',
  'experience':'Une expérience en hôtellerie, restauration et événementiel au service du développement de solutions utiles.',
  'competences':'Java, Symfony, Spring Boot, TypeScript, PostgreSQL, Docker : les compétences mises en pratique dans mes projets.',
- 'projets':'Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, ORPHEUS AI et Smart Fridge : découvrez mes projets.',
+ 'projets':'Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, Chocolatine, ORPHEUS AI et Smart Fridge : découvrez mes projets.',
+ 'piscine-epitech':'Piscine Web, Java et SysAdmin : mes apprentissages et exercices Epitech, avec leurs dépôts GitHub publics.',
  'contact':'Contactez Jean-Philippe Perrin pour une alternance ou un échange professionnel : formulaire, e-mail et téléphone.'}
 for key,builder in BUILDERS.items():
  title=dict(NAV)[key] if key!='index' else 'Développement web & logiciel'
@@ -155,6 +236,9 @@ for key,builder in BUILDERS.items():
 for p in PROJECTS:
  key='projet-'+p['slug']
  (ROOT/'html'/f'{key}.html').write_text(shell('projets',p['name'],p['description'],case(p,'../'),canonical=f'https://jpperrin25.github.io/html/{key}.html'),encoding='utf-8')
+for p in POOLS:
+ key='piscine-'+p['slug']
+ (ROOT/'html'/f'{key}.html').write_text(shell('piscine-epitech',p['name'],p['description'],case(p,'../',pool=True),canonical=f'https://jpperrin25.github.io/html/{key}.html'),encoding='utf-8')
 compat=heading('Contact professionnel','Une nouvelle page<br>pour nous rencontrer.','Le formulaire de réservation a laissé place au contact professionnel.')+'<div class="wrap compatibility"><a class="button" href="contact.html">Accéder au formulaire de contact</a></div>'
 (ROOT/'html/reservation.html').write_text(shell('contact','Contact professionnel','Retrouvez le formulaire de contact professionnel de Jean-Philippe Perrin.',compat,canonical='https://jpperrin25.github.io/html/contact.html'),encoding='utf-8')
-print('Generated 15 HTML documents.')
+print(f'Generated {len(BUILDERS)+len(PROJECTS)+len(POOLS)+2} HTML documents.')

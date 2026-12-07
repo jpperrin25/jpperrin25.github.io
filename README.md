@@ -77,3 +77,7 @@ Les anciens styles de schémas sont limités aux anciens blocs div, pour ne plus
 ## Illustrations horizontales V3.5
 
 Les images carrées du jeu 2D et d’ORPHEUS sont conservées dans les assets historiques. Deux variantes horizontales 1536 × 1024 sont produites avec ImageGen en prenant chaque original comme cible d’édition, puis intégrées comme `assets/projects/metroidvania-v35.webp` et `assets/projects/orpheus-v35.webp`. Leurs cadres et leur mode d’affichage correspondent à Jobboard, Popeye et Smart Fridge. Aucun changement aux effets de cette version.
+
+
+## Préparation V3.9 — 7 décembre 2026
+Popeye et Chocolatine sont classés en DevOps. Piscine Epitech regroupe Web, Java et SysAdmin, chacune avec une fiche. Les images des cartes ouvrent leurs fiches au clavier et à la souris. Les cinq nouvelles illustrations font 1536 × 1024 pixels. Les liens publics Popeye, Chocolatine et piscines seront ajoutés après validation. Cette version reste locale jusqu’à validation de publication.
