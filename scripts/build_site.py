@@ -17,14 +17,14 @@ PROJECTS = [
  lesson='Ce projet m’a fait passer d’une page web à une application : logique métier, persistance des données, rôles utilisateurs et travail en équipe.',
  next='Préparer un environnement de démonstration et vérifier la configuration de production avant la mise en ligne.',
  repo=GITHUB+'/T-WEB-501-REN-5-1-job_board-1'),
- dict(slug='pilotis',name='PILOTIS',category='web metier',label='Full Stack · Projet personnel',state='En développement',stack=['Java','Spring Boot','PostgreSQL','React / Next.js','TypeScript'],image='pilotis.jpg',
+ dict(slug='pilotis',name='PILOTIS',category='web metier',label='Full Stack · Projet personnel',state='En développement',stack=['Java','Spring Boot','PostgreSQL','React / Next.js','TypeScript'],image='pilotis-hd-v45.webp',
  title='Le terrain comme point de départ.',
  description='Un outil de gestion et de pilotage pour la restauration, né de mon expérience des achats, des stocks et des pertes.',
  need='Relier les achats, fournisseurs, mouvements de stock et inventaires pour mieux comprendre l’activité d’un établissement.',
  work=['Conception du périmètre métier et des données à centraliser.','Travail sur un backend Java / Spring Boot, avec PostgreSQL et des migrations Flyway.','Construction d’une interface React / Next.js et TypeScript autour des usages opérationnels.'],
  lesson='PILOTIS, initié sous le nom BarStock, relie mon expérience en restauration à mes apprentissages en architecture applicative et gestion des données.',
  next='Construire progressivement les parcours d’inventaire et les règles de calcul, puis les confronter à des cas métier.',repo=None),
- dict(slug='site-praticienne',name='Site de praticienne',category='web',label='Frontend · Site professionnel',state='En développement',stack=['Astro','TypeScript','HTML','CSS','UX / SEO'],image='praticienne.jpg',
+ dict(slug='site-praticienne',name='Site de praticienne',category='web',label='Frontend · Site professionnel',state='En développement',stack=['Astro','TypeScript','HTML','CSS','UX / SEO'],image='praticienne-hd-v45.webp',
  title='Une première rencontre, avant le rendez-vous.',
  description='Un site vitrine pour une psychothérapeute : une identité rassurante, une navigation claire et une attention portée à l’accessibilité.',
  need='Traduire l’univers de la praticienne en une expérience qui facilite la découverte de son accompagnement et la prise de rendez-vous.',
@@ -38,12 +38,12 @@ PROJECTS = [
  work=['Structuration du projet Java / LibGDX et des systèmes de jeu.','Travail sur le gameplay, les collisions, les sprites et les séquences d’animation.','Expérimentation d’un workflow assisté par IA pour préparer, extraire et classer des assets.'],
  lesson='Le temps réel impose de penser autrement : événements, états, ressources et performances doivent fonctionner ensemble.',
  next='Consolider les mécaniques et assembler des scènes jouables. Le visuel de présentation exprime l’intention du projet.',repo=None),
- dict(slug='popeye',name='Popeye',category='infra',label='DevOps · Projet en équipe',state='Cinq services intégrés',stack=['Docker Compose','Python','Java','Node.js','Redis','PostgreSQL'],image='popeye-v39.webp',
+ dict(slug='popeye',name='Popeye',category='infra',label='DevOps · Projet réalisé en solo',state='Cinq services intégrés',stack=['Docker Compose','Python','Java','Node.js','Redis','PostgreSQL'],image='popeye-v39.webp',
  title='Faire fonctionner les services ensemble.',
  description='La conteneurisation d’une application de vote distribuée, depuis le vote jusqu’à l’affichage des résultats.',
  need='Assembler des services de langages différents et rendre leur exécution reproductible dans un environnement commun.',
- work=['Intégration de Poll, Redis, Worker Java, PostgreSQL et Result.','Travail sur la conteneurisation, les échanges entre services et les dépendances de démarrage.','Contribution au service PostgreSQL et à la documentation du projet collectif.'],
- lesson='Popeye me fait relier développement et exploitation : un service doit être configurable, observable et compréhensible pour l’équipe.',
+ work=['Intégration de Poll, Redis, Worker Java, PostgreSQL et Result.','Travail sur la conteneurisation, les échanges entre services et les dépendances de démarrage.','Configuration de PostgreSQL, sécurisation des rôles et documentation du projet.'],
+ lesson='Popeye me fait relier développement et exploitation : un service doit être configurable, observable et compréhensible pour la personne qui le reprend.',
  next='Finaliser la présentation publique du dépôt et y rendre le parcours de démarrage facilement consultable.',repo=None),
  dict(slug='orpheus',name='ORPHEUS AI',category='ia',label='IA · Architecture & recherche',state='Étude & conception',stack=['Python envisagé','FastAPI','Pydantic','MCP','API'],image='orpheus-v35.webp',
  title='Orchestrer l’IA avec méthode.',
@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.3">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.3">
-  <script type="module" src="{prefix}script.js?v=4.3"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.7">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.7">
+  <script type="module" src="{prefix}script.js?v=4.7"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,12 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "smart-fridge":
+  from smartfridge_case import smartfridge_case
+  return smartfridge_case(prefix)
+ if not pool and p["slug"] == "popeye":
+  from popeye_case import popeye_case
+  return popeye_case(prefix)
  link=f'<a class="button button-quiet" href="{p["repo"]}">Consulter le dépôt GitHub</a>' if p['repo'] else f'<a class="button button-quiet" href="{prefix}html/contact.html">Échanger sur ce projet</a>'
  back = 'piscine-epitech' if pool else 'projets'
  back_label = 'Toutes les piscines' if pool else 'Tous les projets'
@@ -242,6 +248,7 @@ DESCRIPTIONS={
  'piscine-epitech':'Piscine Web, Java et SysAdmin : mes apprentissages et exercices Epitech, avec leurs dépôts GitHub publics.',
  'contact':'Contactez Jean-Philippe Perrin pour une alternance ou un échange professionnel : formulaire, e-mail et téléphone.'}
 for key,builder in BUILDERS.items():
+ if key == 'index': continue
  title=dict(NAV)[key] if key!='index' else 'Développement web & logiciel'
  (ROOT/'html'/f'{key}.html').write_text(shell(key,title,DESCRIPTIONS[key],builder('../')),encoding='utf-8')
 (ROOT/'index.html').write_text(shell('index','Développement web & logiciel',DESCRIPTIONS['index'],home(''),prefix=''),encoding='utf-8')
@@ -253,4 +260,4 @@ for p in POOLS:
  (ROOT/'html'/f'{key}.html').write_text(shell('piscine-epitech',p['name'],p['description'],case(p,'../',pool=True),canonical=f'https://jpperrin25.github.io/html/{key}.html'),encoding='utf-8')
 compat=heading('Contact professionnel','Une nouvelle page<br>pour nous rencontrer.','Le formulaire de réservation a laissé place au contact professionnel.')+'<div class="wrap compatibility"><a class="button" href="contact.html">Accéder au formulaire de contact</a></div>'
 (ROOT/'html/reservation.html').write_text(shell('contact','Contact professionnel','Retrouvez le formulaire de contact professionnel de Jean-Philippe Perrin.',compat,canonical='https://jpperrin25.github.io/html/contact.html'),encoding='utf-8')
-print(f'Generated {len(BUILDERS)+len(PROJECTS)+len(POOLS)+2} HTML documents.')
+print(f'Generated {len(BUILDERS)+len(PROJECTS)+len(POOLS)+1} HTML documents.')

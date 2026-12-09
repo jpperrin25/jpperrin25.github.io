@@ -100,7 +100,7 @@ export function initV4(motion) {
     document.body.classList.toggle('page-hidden', document.hidden);
     if (!document.hidden) schedule();
   });
-  document.querySelectorAll('.sculpture,.project-image-link,.skill-block').forEach(element => {
+  document.querySelectorAll('.sculpture,.project-image-link,.skill-block,.capture-panel').forEach(element => {
     element.addEventListener('pointermove', event => {
       if (!enabled || !fine.matches) return;
       const box = element.getBoundingClientRect();
@@ -119,7 +119,7 @@ export function initV4(motion) {
   });
   if ('IntersectionObserver' in window) {
     const visibility = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('is-offscreen', !entry.isIntersecting)));
-    document.querySelectorAll('.sculpture,.ribbon,.contact-orbit').forEach(element => visibility.observe(element));
+    document.querySelectorAll('.sculpture,.ribbon,.contact-orbit,.popeye-blueprint,.sf-signal').forEach(element => visibility.observe(element));
 
   }
   sync();

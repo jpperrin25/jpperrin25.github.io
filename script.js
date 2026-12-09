@@ -1,9 +1,13 @@
+import { initSmartFridge } from './js/smartfridge.js?v=4.7';
+import { initPopeye } from './js/popeye.js?v=4.5';
 import { buildMailto } from './js/contact.js?v=3.7';
 import { initMotion } from './js/motion.js?v=4.2';
-import { initV4 } from './js/v4.js?v=4.2';
+import { initV4 } from './js/v4.js?v=4.6';
 
 const motion = initMotion();
 initV4(motion);
+initPopeye();
+initSmartFridge();
 
 const toggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('#site-navigation');
