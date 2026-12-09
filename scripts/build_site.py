@@ -1,6 +1,7 @@
 """Generate the static portfolio. Run from any directory with Python 3."""
 from pathlib import Path
 from html import escape
+from v4_components import enhance
 
 ROOT = Path(__file__).resolve().parent.parent
 LINKEDIN = 'https://www.linkedin.com/in/jean-philippe-perrin-28353a93/'
@@ -163,6 +164,7 @@ def heading(kicker,title,description):
  return f'<header class="page-heading wrap"><p class="eyebrow">{kicker}</p><h1>{title}</h1><p class="lead">{description}</p></header>'
 
 def shell(key,title,description,content,prefix='../',canonical=None):
+ page,content=enhance(key,content,prefix,PROJECTS)
  nav=''.join(f'<a href="{prefix}{"index.html" if slug=="index" else "html/"+slug+".html"}"'+(' aria-current="page"' if slug==key else '')+f'>{label}</a>' for slug,label in NAV)
  canonical=canonical or ('https://jpperrin25.github.io/' if key=='index' else f'https://jpperrin25.github.io/html/{key}.html')
  return f'''<!DOCTYPE html>
@@ -175,18 +177,19 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=3.10">
-  <script type="module" src="{prefix}script.js?v=3.10"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.3">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.3">
+  <script type="module" src="{prefix}script.js?v=4.3"></script>
 </head>
-<body>
+<body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
   <header class="site-header"><div class="nav-wrap wrap">
     <a class="brand" href="{prefix}index.html" aria-label="Jean-Philippe Perrin, accueil"><img class="brand-logo" src="{prefix}assets/logo-avalon.jpg" alt="Avalon" width="1728" height="855"><span>Jean-Philippe<br>Perrin</span></a>
     <button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" data-menu-toggle hidden>Menu <span aria-hidden="true">☰</span></button>
     <nav id="site-navigation" aria-label="Navigation principale">{nav}</nav>
-  </div></header>
+  </div></header><button class="motion-control" type="button" data-motion-toggle aria-pressed="false" hidden>Mettre les animations en pause</button>
   <main id="contenu">{content}</main>
-  <footer class="site-footer wrap"><div><a class="footer-name" href="{prefix}index.html">Jean-Philippe Perrin</a><p>Le sens du terrain. L’envie de construire.</p></div><nav aria-label="Réseaux et contact"><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:{EMAIL}">E-mail</a><a href="tel:+33680132515">Téléphone</a></nav><p class="copyright">© 2026 · Conçu avec intention.</p></footer>
+  <footer class="site-footer wrap v4-footer"><div><a class="footer-name" href="{prefix}index.html">Jean-Philippe Perrin</a><p>Le sens du terrain. L’envie de construire.</p></div><nav aria-label="Réseaux et contact"><a href="{GITHUB}">GitHub</a><a href="{LINKEDIN}">LinkedIn</a><a href="mailto:{EMAIL}">E-mail</a><a href="tel:+33680132515">Téléphone</a></nav><p class="copyright">© 2026 · Conçu avec intention.</p></footer>
 </body>
 </html>
 '''

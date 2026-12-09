@@ -1,7 +1,9 @@
 import { buildMailto } from './js/contact.js?v=3.7';
-import { initMotion } from './js/motion.js?v=3.8';
+import { initMotion } from './js/motion.js?v=4.2';
+import { initV4 } from './js/v4.js?v=4.2';
 
 const motion = initMotion();
+initV4(motion);
 
 const toggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('#site-navigation');

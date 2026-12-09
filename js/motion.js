@@ -7,7 +7,7 @@ export function initMotion() {
   let observer;
 
   function enter(element, { delay = 0, distance = 16, duration = 460 } = {}) {
-    if (!element || preference.matches || typeof element.animate !== 'function') return;
+    if (!element || document.documentElement?.dataset.motion === 'off' || preference.matches || typeof element.animate !== 'function') return;
     running.get(element)?.cancel();
     const animation = element.animate(
       [{ opacity: 0.25, transform: `translateY(${distance}px)` }, { opacity: 1, transform: 'translateY(0)' }],
@@ -24,7 +24,7 @@ export function initMotion() {
 
   function watchScroll() {
     observer?.disconnect();
-    if (preference.matches || !('IntersectionObserver' in window)) return;
+    if (document.body?.classList.contains('v4') || preference.matches || !('IntersectionObserver' in window)) return;
     observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting && !entry.target.hidden);
       let projectIndex = 0;
@@ -66,7 +66,7 @@ export function initMotion() {
 
   // Animate arrival without intercepting clicks, downloads or browser history.
   const navigationType = performance.getEntriesByType('navigation')[0]?.type;
-  if (navigationType !== 'back_forward') {
+  if (!document.body?.classList.contains('v4') && navigationType !== 'back_forward') {
     const heading = document.querySelector('.home-hero, .page-heading, .case-heading');
     if (!document.referrer && heading) {
       [...heading.children].forEach((child, index) => enter(child, { delay: Math.min(index, 3) * 60, distance: 12, duration: 500 }));

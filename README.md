@@ -81,3 +81,9 @@ Les images carrées du jeu 2D et d’ORPHEUS sont conservées dans les assets hi
 
 ## Préparation V3.9 — 7 décembre 2026
 Popeye et Chocolatine sont classés en DevOps. Piscine Epitech regroupe Web, Java et SysAdmin, chacune avec une fiche. Les images des cartes ouvrent leurs fiches au clavier et à la souris. Les cinq nouvelles illustrations font 1536 × 1024 pixels. Les liens publics Popeye, Chocolatine et piscines seront ajoutés après validation. Cette version reste locale jusqu’à validation de publication.
+
+
+## V4 locale — 9 décembre 2026
+Les sept pages principales conservent leurs routes et la palette Avalon. Nouveau module `js/v4.js`, feuille `css/v4.css` et compositions `scripts/v4_components.py` : sculpture CSS 3D, bandeaux défilants, chapitres avec visuel sticky, images en profondeur, timeline, cartes de compétences, galeries et contact.
+
+Contrôle global de pause conservé entre les pages ; réduction système prioritaire ; animations continues suspendues hors écran et en arrière-plan. Défilement natif, liens et contenu disponibles sans JavaScript. Les captures réelles des projets restent une prochaine étape ; les visuels sont conceptuels. Pas de publication V4 avant validation.
