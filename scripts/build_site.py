@@ -30,7 +30,7 @@ PROJECTS = [
  need='Traduire l’univers de la praticienne en une expérience qui facilite la découverte de son accompagnement et la prise de rendez-vous.',
  work=['Conception d’une architecture de pages et d’une identité visuelle cohérente.','Développement avec Astro et TypeScript, HTML sémantique et CSS responsive.','Travail sur le référencement, la qualité du code et l’intégration prévue de Calendly.'],
  lesson='Ce projet me fait travailler la relation entre intention graphique, lecture, accessibilité et maintenabilité du code.',
- next='Affiner les contenus et les parcours, vérifier les écrans et finaliser la prise de rendez-vous.',repo=GITHUB+'/marylise-maisonneuve-website'),
+ next='Affiner les contenus et les parcours, vérifier les écrans et finaliser la prise de rendez-vous.',repo=None),
  dict(slug='metroidvania',name='Jeu 2D · Metroidvania',category='logiciel',label='Java · Jeu & création',state='En développement',stack=['Java','LibGDX','Sprites','Tiled'],image='metroidvania-v35.webp',
  title='Explorer une autre façon de développer.',
  description='Un jeu d’exploration 2D pour travailler les états, les collisions, les animations et l’organisation des ressources.',
@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.7">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.7">
-  <script type="module" src="{prefix}script.js?v=4.7"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.10">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.10">
+  <script type="module" src="{prefix}script.js?v=4.10"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "site-praticienne":
+  from praticienne_case import praticienne_case
+  return praticienne_case(prefix)
  if not pool and p["slug"] == "smart-fridge":
   from smartfridge_case import smartfridge_case
   return smartfridge_case(prefix)
