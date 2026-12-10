@@ -61,9 +61,9 @@ PROJECTS = [
  next='Consolider les éléments de faisabilité et la revue Go / No-Go. Le projet ne vise pas la fabrication d’un réfrigérateur réel.',repo=GITHUB+'/smart-fridge'),
 ]
 
-PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',label='DevOps · Intégration continue',state='En cours de réalisation',stack=['GitHub Actions','YAML','Git','CI'],image='chocolatine-v39.webp',
- title='Automatiser pour vérifier plus régulièrement.',
- description='Un projet pédagogique pour construire un workflow d’intégration continue avec GitHub Actions et automatiser les vérifications d’un dépôt.',
+PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',label='DevOps · Intégration continue',state='V1.1 livrée',stack=['GitHub Actions','Docker','Bash','C','TypeScript'],image='chocolatine-v39.webp',
+ title='Deux validations. Un commit transmis.',
+ description='Une CI conteneurisée pour vérifier deux calculatrices C et Web, diagnostiquer les échecs et ne répliquer que le commit validé.',
  need='Faire exécuter des tâches reproductibles à chaque évolution du code et rendre leur résultat visible dans GitHub.',
  work=['Mise en place de premiers workflows GitHub Actions : déclenchement, taille du dépôt et mirroring.','Préparation d’une chaîne de vérifications pour le projet Chocolatine.','Organisation des jobs, des conditions d’exécution et de la configuration YAML.'],
  lesson='Ce travail me fait aborder la qualité comme un processus : décider ce qui doit être contrôlé, quand et avec quel résultat attendu.',
@@ -98,8 +98,8 @@ for project in PROJECTS:
  if project['slug'] == 'popeye': project['repo'] = GITHUB+'/popeye'
  if project['slug'] == 'metroidvania': project['repo'] = GITHUB+'/2d-game'
  if project['slug'] == 'chocolatine':
-  project['repo'] = GITHUB+'/chocolatine-source'
-  project['next'] = 'Compléter le workflow et vérifier ses scénarios de réussite et d’échec. Les dépôts source et miroir sont consultables ci-dessous.'
+  project['repo'] = GITHUB+'/chocolatine'
+  project['next'] = 'Explorer les scénarios de validation et lancer la version fonctionnelle depuis le dépôt public.'
  if project['slug'] == 'jobboard':
   project['repo'] = None
   project['demo'] = 'https://jobboard-jpperrin25.onrender.com/'
@@ -129,7 +129,7 @@ def repositories(p, prefix, pool=False):
   if p['slug'] == 'sysadmin': intro = 'Les README présentent les manipulations et les vérifications de chaque laboratoire. Les machines virtuelles ne sont pas publiées.'
  else:
   repos = [(p['name'], p['repo'].removeprefix(GITHUB+'/'), 'Code source et documentation du projet.')] if p['repo'] else []
-  if p['slug'] == 'chocolatine': repos = [('Dépôt source', 'chocolatine-source', 'Les workflows et leur configuration.'), ('Dépôt miroir', 'chocolatine-mirror', 'La destination du mirroring du dépôt source.')]
+  if p['slug'] == 'chocolatine': repos = [('Chocolatine · Démonstration', 'chocolatine', 'Code et configuration livrés : version fonctionnelle, scénario négatif et setup local.')]
   title = 'Explorer le projet sur GitHub.'
   intro = 'Retrouvez le code et la documentation pour prolonger la découverte du projet.'
  if not repos: return ''
@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.10">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.10">
-  <script type="module" src="{prefix}script.js?v=4.10"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.12">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.12">
+  <script type="module" src="{prefix}script.js?v=4.12"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "chocolatine":
+  from chocolatine_case import chocolatine_case
+  return chocolatine_case(prefix)
  if not pool and p["slug"] == "site-praticienne":
   from praticienne_case import praticienne_case
   return praticienne_case(prefix)

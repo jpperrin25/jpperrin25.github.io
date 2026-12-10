@@ -1,3 +1,4 @@
+import { initChocolatine, initChocolatineViewer } from './js/chocolatine.js?v=4.12';
 import { initPraticienne } from './js/praticienne.js?v=4.9';
 import { initSmartFridge } from './js/smartfridge.js?v=4.7';
 import { initPopeye } from './js/popeye.js?v=4.5';
@@ -10,6 +11,8 @@ initV4(motion);
 initPopeye();
 initSmartFridge();
 initPraticienne();
+initChocolatine();
+initChocolatineViewer();
 
 const toggle = document.querySelector('[data-menu-toggle]');
 const navigation = document.querySelector('#site-navigation');
