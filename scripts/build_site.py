@@ -17,11 +17,11 @@ PROJECTS = [
  lesson='Ce projet m’a fait passer d’une page web à une application : logique métier, persistance des données, rôles utilisateurs et travail en équipe.',
  next='Préparer un environnement de démonstration et vérifier la configuration de production avant la mise en ligne.',
  repo=GITHUB+'/T-WEB-501-REN-5-1-job_board-1'),
- dict(slug='pilotis',name='PILOTIS',category='web metier',label='Full Stack · Projet personnel',state='En développement',stack=['Java','Spring Boot','PostgreSQL','React / Next.js','TypeScript'],image='pilotis-hd-v45.webp',
+ dict(slug='pilotis',name='PILOTIS',category='web metier',label='Application métier · Projet personnel',state='Conception en cours',stack=['Java','Spring Boot','PostgreSQL','React / Next.js','TypeScript'],image='pilotis-hd-v45.webp',
  title='Le terrain comme point de départ.',
  description='Un outil de gestion et de pilotage pour la restauration, né de mon expérience des achats, des stocks et des pertes.',
  need='Relier les achats, fournisseurs, mouvements de stock et inventaires pour mieux comprendre l’activité d’un établissement.',
- work=['Conception du périmètre métier et des données à centraliser.','Travail sur un backend Java / Spring Boot, avec PostgreSQL et des migrations Flyway.','Construction d’une interface React / Next.js et TypeScript autour des usages opérationnels.'],
+ work=['Conception du périmètre métier et des données à centraliser.','Définition d’une architecture cible Java / Spring Boot, PostgreSQL et Flyway.','Exploration d’une interface React / Next.js et TypeScript autour des usages opérationnels.'],
  lesson='PILOTIS, initié sous le nom BarStock, relie mon expérience en restauration à mes apprentissages en architecture applicative et gestion des données.',
  next='Construire progressivement les parcours d’inventaire et les règles de calcul, puis les confronter à des cas métier.',repo=None),
  dict(slug='site-praticienne',name='Site de praticienne',category='web',label='Frontend · Site professionnel',state='En développement',stack=['Astro','TypeScript','HTML','CSS','UX / SEO'],image='praticienne-hd-v45.webp',
@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.13">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.13">
-  <script type="module" src="{prefix}script.js?v=4.13"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.14">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.14">
+  <script type="module" src="{prefix}script.js?v=4.14"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "pilotis":
+  from pilotis_case import pilotis_case
+  return pilotis_case(prefix)
  if not pool and p["slug"] == "jobboard":
   from jobboard_case import jobboard_case
   return jobboard_case(prefix)

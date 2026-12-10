@@ -1,3 +1,4 @@
+import { initPilotis } from './js/pilotis.js?v=4.14';
 import { initJobboard } from './js/jobboard.js?v=4.13';
 import { initChocolatine, initChocolatineViewer } from './js/chocolatine.js?v=4.12';
 import { initPraticienne } from './js/praticienne.js?v=4.9';
@@ -14,6 +15,7 @@ initSmartFridge();
 initPraticienne();
 initChocolatine();
 initJobboard();
+initPilotis();
 initChocolatineViewer();
 
 const toggle = document.querySelector('[data-menu-toggle]');
