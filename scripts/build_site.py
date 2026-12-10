@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.14">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.14">
-  <script type="module" src="{prefix}script.js?v=4.14"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.15">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.15">
+  <script type="module" src="{prefix}script.js?v=4.15"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "metroidvania":
+  from game_case import game_case
+  return game_case(prefix)
  if not pool and p["slug"] == "pilotis":
   from pilotis_case import pilotis_case
   return pilotis_case(prefix)

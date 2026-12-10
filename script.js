@@ -1,3 +1,4 @@
+import { initGameCase } from './js/game.js?v=4.15';
 import { initPilotis } from './js/pilotis.js?v=4.14';
 import { initJobboard } from './js/jobboard.js?v=4.13';
 import { initChocolatine, initChocolatineViewer } from './js/chocolatine.js?v=4.12';
@@ -16,6 +17,7 @@ initPraticienne();
 initChocolatine();
 initJobboard();
 initPilotis();
+initGameCase();
 initChocolatineViewer();
 
 const toggle = document.querySelector('[data-menu-toggle]');
