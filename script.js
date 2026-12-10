@@ -86,3 +86,7 @@ if (form) {
   });
   form.addEventListener('input', event => event.target.setCustomValidity?.(''));
 }
+
+if (document.querySelector('[data-oa-root]')) {
+  import('./js/orpheus.js?v=4.16.1').then(({ initOrpheus }) => initOrpheus());
+}
