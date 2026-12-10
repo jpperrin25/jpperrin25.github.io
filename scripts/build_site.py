@@ -9,7 +9,7 @@ GITHUB = 'https://github.com/jpperrin25'
 EMAIL = 'jean-philippe1.perrin@epitech.eu'
 NAV = [('index','Accueil'),('a-propos','À propos'),('experience','Expérience'),('competences','Compétences'),('projets','Projets'),('piscine-epitech','Piscine Epitech'),('contact','Contact')]
 PROJECTS = [
- dict(slug='jobboard',name='Jobboard',category='web',label='Web · Projet en équipe',state='Développé · Déploiement à préparer',stack=['PHP','Symfony','PostgreSQL','Docker'],image='jobboard-v33.webp',
+ dict(slug='jobboard',name='Jobboard',category='web',label='Web · Projet en équipe',state='Démonstration en ligne',stack=['PHP','Symfony','PostgreSQL','Docker'],image='jobboard-v33.webp',
  title='Un recrutement plus lisible, des deux côtés.',
  description='Une plateforme qui relie candidats, recruteurs et administrateurs autour des offres et des candidatures.',
  need='Rassembler les offres, les profils et le suivi des candidatures dans un même parcours, avec des accès adaptés à chaque rôle.',
@@ -177,9 +177,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <title>{escape(title)} — Jean-Philippe Perrin</title>
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.12">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.12">
-  <script type="module" src="{prefix}script.js?v=4.12"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.13">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.13">
+  <script type="module" src="{prefix}script.js?v=4.13"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +221,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "jobboard":
+  from jobboard_case import jobboard_case
+  return jobboard_case(prefix)
  if not pool and p["slug"] == "chocolatine":
   from chocolatine_case import chocolatine_case
   return chocolatine_case(prefix)

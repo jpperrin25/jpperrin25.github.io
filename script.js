@@ -1,3 +1,4 @@
+import { initJobboard } from './js/jobboard.js?v=4.13';
 import { initChocolatine, initChocolatineViewer } from './js/chocolatine.js?v=4.12';
 import { initPraticienne } from './js/praticienne.js?v=4.9';
 import { initSmartFridge } from './js/smartfridge.js?v=4.7';
@@ -12,6 +13,7 @@ initPopeye();
 initSmartFridge();
 initPraticienne();
 initChocolatine();
+initJobboard();
 initChocolatineViewer();
 
 const toggle = document.querySelector('[data-menu-toggle]');
