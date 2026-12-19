@@ -3,7 +3,7 @@ import { initPilotis } from './js/pilotis.js?v=4.14';
 import { initJobboard } from './js/jobboard.js?v=4.13';
 import { initChocolatine, initChocolatineViewer } from './js/chocolatine.js?v=4.12';
 import { initPraticienne } from './js/praticienne.js?v=4.9';
-import { initSmartFridge } from './js/smartfridge.js?v=4.7';
+import { initSmartFridge } from './js/smartfridge.js?v=4.19';
 import { initPopeye } from './js/popeye.js?v=4.5';
 import { buildMailto } from './js/contact.js?v=3.7';
 import { initMotion } from './js/motion.js?v=4.2';
@@ -89,4 +89,8 @@ if (form) {
 
 if (document.querySelector('[data-oa-root]')) {
   import('./js/orpheus.js?v=4.16.1').then(({ initOrpheus }) => initOrpheus());
+}
+
+if (document.querySelector('[data-cl-root]')) {
+ import('./js/cloud-lab.js?v=4.17.4').then(({initCloudLab}) => initCloudLab());
 }

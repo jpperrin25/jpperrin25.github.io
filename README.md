@@ -58,3 +58,7 @@ Contenu recoupé avec le dépôt public `jpperrin25/smart-fridge` (README, cadra
 La fiche présente le rendu intégral A1:PO68 du Gantt V2 dans `assets/projects/smart-fridge/gantt-v2-complet.png` (17469 × 2213 pixels). Le classeur source reste inchangé. Le lecteur propose vue complète et taille réelle, avec défilement dans les deux sens et téléchargement de l’image. La projection conditionnelle vers 2027 est identifiée.
 
 Le ticketing a été recoupé avec Linear : 37 tâches issues du Gantt et un ticket de configuration du workflow. AGENTS.md est présenté comme un cadre d’instructions ; le double push est exécuté par `.githooks/post-commit`, vérifié dans le dépôt local et dans les notes Notion. La mise en place d’un commit automatique déclenché par ticket reste une évolution future, sans confusion avec le hook existant.
+
+### Smart Fridge — livraison finale
+
+La fiche présente la recherche documentaire, le pilotage et le retour d’expérience du binôme. Elle distingue les documents produits des phases industrielles planifiées. Les tickets Linear nécessitent les droits de l’espace. La soutenance originale (19 diapositives) est consultable en visionneuse locale, PDF ou PowerPoint, sans transfert à un service externe. Le Gantt V2 illustré est explicitement une archive ; le lien pointe vers le classeur final. Le site de restitution public est https://jpperrin25.github.io/Smart-Fridge-Website/.

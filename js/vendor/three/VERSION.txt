@@ -1,0 +1,5 @@
+Three.js 0.187.0 — MIT
+Source: https://registry.npmjs.org/three/-/three-0.187.0.tgz
+Bundled from build/three.module.js with esbuild --bundle --minify --format=esm --legal-comments=linked.
+License: LICENSE. Linked notice: three.module.js.LEGAL.txt.
+SVGRenderer: examples/jsm/renderers/SVGRenderer.js and Projector.js, bundled with the three import retained and rewritten to ./three.module.js. Same Three.js 0.187.0 MIT distribution.

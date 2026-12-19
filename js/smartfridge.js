@@ -37,3 +37,39 @@ export function initSmartFridge() {
   viewer.querySelector('[data-gantt-close]').addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => opener.focus());
 }
+
+/** Full-slide reader: originals remain accessible as PDF without JavaScript. */
+const slides = document.querySelector('[data-sf-slides]');
+const slidesOpener = document.querySelector('[data-sf-slides-open]');
+if (slides && slidesOpener && typeof slides.showModal === 'function') {
+  const image = slides.querySelector('[data-sf-slide-image]');
+  const counter = slides.querySelector('[data-sf-slide-count]');
+  const previous = slides.querySelector('[data-sf-slide-prev]');
+  const next = slides.querySelector('[data-sf-slide-next]');
+  const base = image.getAttribute('src').replace(/01\.webp$/, '');
+  let current = 1;
+  function show(number) {
+    current = Math.max(1, Math.min(19, number));
+    image.src = `${base}${String(current).padStart(2, '0')}.webp`;
+    image.alt = `Diapositive ${current} sur 19 de la soutenance Smart Fridge`;
+    counter.textContent = `${current} / 19`;
+    previous.disabled = current === 1;
+    next.disabled = current === 19;
+  }
+  slidesOpener.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    show(1);
+    slides.showModal();
+  });
+  previous.addEventListener('click', () => show(current - 1));
+  next.addEventListener('click', () => show(current + 1));
+  slides.querySelector('[data-sf-slides-close]').addEventListener('click', () => slides.close());
+  slides.addEventListener('keydown', event => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      show(current + (event.key === 'ArrowRight' ? 1 : -1));
+    }
+  });
+  slides.addEventListener('close', () => slidesOpener.focus());
+}

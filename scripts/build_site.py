@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 from v4_components import enhance
+from seo import metadata, write_index_files
 
 ROOT = Path(__file__).resolve().parent.parent
 LINKEDIN = 'https://www.linkedin.com/in/jean-philippe-perrin-28353a93/'
@@ -52,13 +53,13 @@ PROJECTS = [
  work=['Audit de solutions existantes et étude des architectures d’agents.','Définition des composants : orchestration, mémoire, outils et contrôle des permissions.','Exploration d’un socle Python / FastAPI / Pydantic et de connexions API, CLI et MCP.'],
  lesson='Je distingue la vision du système et ce qui reste à construire. Le travail actuel porte sur la recherche, le cadrage et la conception.',
  next='Prioriser un premier périmètre vérifiable avant de développer les composants. Les technologies présentées sont envisagées.',repo=None),
- dict(slug='smart-fridge',name='Smart Fridge',category='metier',label='Analyse métier · Projet pédagogique',state='Étude de faisabilité',stack=['Cadrage','PMP','Budget','Risques','Go / No-Go'],image='smart-fridge-v33.webp',
+ dict(slug='smart-fridge',name='Smart Fridge',category='metier',label='Analyse métier · Projet pédagogique',state='Dossier final & soutenance',stack=['Cadrage','PMP','Budget','Risques','Go / No-Go'],image='smart-fridge-v33.webp',
  title='Savoir quoi construire, et pourquoi.',
  description='Une étude d’opportunité pour un réfrigérateur connecté : besoins, faisabilité, ressources, coûts et risques.',
  need='Préparer une décision argumentée sur l’intérêt et la viabilité du projet, avant de chercher à fabriquer un produit.',
  work=['Structuration du cadrage et du plan de recherche utilisateurs, marché et concurrence.','Préparation du PMP, du planning, du budget et de l’analyse des risques.','Définition d’un banc d’essai indépendant et limité autour de la température.'],
  lesson='La technique commence par une question bien posée. Ce projet travaille la décision, les hypothèses et les critères de validation.',
- next='Consolider les éléments de faisabilité et la revue Go / No-Go. Le projet ne vise pas la fabrication d’un réfrigérateur réel.',repo=GITHUB+'/smart-fridge'),
+ next='Dossier de cadrage et soutenance finalisés. Les validations terrain et techniques restent des étapes planifiées du scénario.',repo=GITHUB+'/smart-fridge'),
 ]
 
 PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',label='DevOps · Intégration continue',state='V1.1 livrée',stack=['GitHub Actions','Docker','Bash','C','TypeScript'],image='chocolatine-v39.webp',
@@ -68,6 +69,10 @@ PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',l
  work=['Mise en place de premiers workflows GitHub Actions : déclenchement, taille du dépôt et mirroring.','Préparation d’une chaîne de vérifications pour le projet Chocolatine.','Organisation des jobs, des conditions d’exécution et de la configuration YAML.'],
  lesson='Ce travail me fait aborder la qualité comme un processus : décider ce qui doit être contrôlé, quand et avec quel résultat attendu.',
  next='Compléter le workflow, vérifier les scénarios de réussite et d’échec, puis ajouter le lien du dépôt public.',repo=None))
+
+PROJECTS.append(dict(slug='cloud-lab',name='Personal Cloud Lab · Azure',category='infra',label='Cloud & DevOps · Projet personnel',state='Socle cloud personnel en développement',stack=['Microsoft Azure','Docker','PostgreSQL','Blob Storage','Entra / RBAC'],image='cloud-lab-azure-v2.webp',
+ title='Comprendre ce qui fait tourner le code.',description='Un socle Azure personnel pour préparer l’hébergement de mes sites et outils : conteneurs, données persistantes, réseau et administration.',
+ need='Faire fonctionner une application conteneurisée dans un environnement cloud compréhensible et exploitable.',work=[],lesson='Relier développement, réseau, données et exploitation.',next='Valider les accès de service durables et consolider la reproductibilité.',repo=None))
 
 POOLS = [
  dict(slug='web',name='Piscine Web',category='web',label='Epitech · Développement web',state='Apprentissages & exercices',stack=['HTML','CSS','JavaScript','PHP'],image='piscine-web-v39.webp',
@@ -174,12 +179,12 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{escape(description,quote=True)}">
   <meta name="theme-color" content="#273223">
-  <title>{escape(title)} — Jean-Philippe Perrin</title>
+  {metadata(key,title,description,canonical,PROJECTS,POOLS)}
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.16.1">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.16.1">
-  <script type="module" src="{prefix}script.js?v=4.16.1"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.20">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.20">
+  <script type="module" src="{prefix}script.js?v=4.20"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,6 +226,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "cloud-lab":
+  from cloud_lab_case import cloud_lab_case
+  return cloud_lab_case(prefix)
  if not pool and p["slug"] == "orpheus":
   from orpheus_case import orpheus_case
   return orpheus_case(prefix)
@@ -258,11 +266,11 @@ def contact(prefix):
 
 BUILDERS={'index':home,'a-propos':about,'experience':experience,'competences':skills,'projets':projects,'piscine-epitech':piscine,'contact':contact}
 DESCRIPTIONS={
- 'index':'Jean-Philippe Perrin, développeur en formation MSc chez Epitech Rennes. Projets web, Java, données et DevOps. Alternance dès le 21 décembre 2026.',
+ 'index':'Jean-Philippe Perrin, développeur web et logiciel en formation à Epitech Rennes. Découvrez mes projets Java, web, DevOps et cloud, mon parcours et mon CV.',
  'a-propos':'Du terrain à la technologie : le parcours de Jean-Philippe Perrin, étudiant en Pré-MSc Informatique chez Epitech Rennes.',
  'experience':'Une expérience en hôtellerie, restauration et événementiel au service du développement de solutions utiles.',
  'competences':'Java, Symfony, Spring Boot, TypeScript, PostgreSQL, Docker : les compétences mises en pratique dans mes projets.',
- 'projets':'Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, Chocolatine, ORPHEUS AI et Smart Fridge : découvrez mes projets.',
+ 'projets':'Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, Chocolatine, ORPHEUS AI, Smart Fridge et Personal Cloud Lab Azure : découvrez mes projets.',
  'piscine-epitech':'Piscine Web, Java et SysAdmin : mes apprentissages et exercices Epitech, avec leurs dépôts GitHub publics.',
  'contact':'Contactez Jean-Philippe Perrin pour une alternance ou un échange professionnel : formulaire, e-mail et téléphone.'}
 for key,builder in BUILDERS.items():
@@ -278,4 +286,5 @@ for p in POOLS:
  (ROOT/'html'/f'{key}.html').write_text(shell('piscine-epitech',p['name'],p['description'],case(p,'../',pool=True),canonical=f'https://jpperrin25.github.io/html/{key}.html'),encoding='utf-8')
 compat=heading('Contact professionnel','Une nouvelle page<br>pour nous rencontrer.','Le formulaire de réservation a laissé place au contact professionnel.')+'<div class="wrap compatibility"><a class="button" href="contact.html">Accéder au formulaire de contact</a></div>'
 (ROOT/'html/reservation.html').write_text(shell('contact','Contact professionnel','Retrouvez le formulaire de contact professionnel de Jean-Philippe Perrin.',compat,canonical='https://jpperrin25.github.io/html/contact.html'),encoding='utf-8')
+write_index_files(ROOT)
 print(f'Generated {len(BUILDERS)+len(PROJECTS)+len(POOLS)+1} HTML documents.')

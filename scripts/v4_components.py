@@ -21,7 +21,7 @@ def page_ribbon(page, prefix, projects):
    rows.append(f'<div class="ribbon-track" aria-hidden="true"><div>{phrase}</div><div>{phrase}</div></div>')
   return '<div class="ribbon ribbon-stack" role="group" aria-label="Backend, web, données et infrastructure">'+''.join(rows)+'</div>'
  if page == 'projets':
-  frames=''.join(f'<a href="{prefix}html/projet-{p["slug"]}.html"><img src="{prefix}assets/projects/{p["image"]}" alt="" width="300" height="200" loading="lazy"><span>{escape(p["name"])}</span><small>Découvrir ↗</small></a>' for p in projects[:6])
+  frames=''.join(f'<a href="{prefix}html/projet-{p["slug"]}.html"><img src="{prefix}assets/projects/{p["image"]}" alt="" width="300" height="200" loading="lazy"><span>{escape(p["name"])}</span><small>Découvrir ↗</small></a>' for p in projects)
   # One accessible copy; the duplicate is decorative and cannot receive focus.
   return '<div class="ribbon ribbon-film" role="group" aria-label="Les projets en images"><div class="film-track"><div>'+frames+'</div><div aria-hidden="true" inert>'+frames+'</div></div></div>'
  if page == 'piscine-epitech':
