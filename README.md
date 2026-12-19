@@ -62,3 +62,5 @@ Le ticketing a été recoupé avec Linear : 37 tâches issues du Gantt et un tic
 ### Smart Fridge — livraison finale
 
 La fiche présente la recherche documentaire, le pilotage et le retour d’expérience du binôme. Elle distingue les documents produits des phases industrielles planifiées. Les tickets Linear nécessitent les droits de l’espace. La soutenance originale (19 diapositives) est consultable en visionneuse locale, PDF ou PowerPoint, sans transfert à un service externe. Le Gantt V2 illustré est explicitement une archive ; le lien pointe vers le classeur final. Le site de restitution public est https://jpperrin25.github.io/Smart-Fridge-Website/.
+
+Cloud Lab : trois parcours prospectifs dans la scène Three.js (PILOTIS, Praticienne, ORPHEUS). Les étiquettes, composants visibles et explications se mettent à jour ; les projections sont distinguées du socle documenté. Aucun déploiement Azure n’est exécuté par cette page.

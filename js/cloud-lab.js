@@ -1,4 +1,4 @@
-import {cloudState,selectCloudPath} from './cloud-lab-model.js?v=4.17.4';
+import {cloudState,selectCloudPath} from './cloud-lab-model.js?v=4.21';
 
 /** A public-safe model of a dated cloud environment. No Azure operations. */
 export async function initCloudLab(){
@@ -6,13 +6,27 @@ export async function initCloudLab(){
  let path=selectCloudPath('overview'),selection='app',flat=false,sceneUpdate=()=>{};
  const resourceControls=root.querySelector('[data-cl-resource-controls]');resourceControls.hidden=false;
  function choose(key){
-  if(!root.querySelector(`[data-cl-resource="${key}"]`))return;
+  if(!root.querySelector(`[data-cl-resource="${key}"]`)||(path.planned&&!path.nodes.includes(key)))return;
   selection=key;root.querySelectorAll('[data-cl-resource]').forEach(e=>e.hidden=e.dataset.clResource!==key);
   resourceControls.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',String(e.dataset.clSelect===key)));sceneUpdate();
  }
  resourceControls.addEventListener('click',e=>{const b=e.target.closest('[data-cl-select]');if(b)choose(b.dataset.clSelect);});choose('app');
  const paths=root.querySelector('[data-cl-paths]');paths.hidden=false;
- paths.addEventListener('click',e=>{const b=e.target.closest('[data-cl-path]');if(!b)return;path=selectCloudPath(b.dataset.clPath);paths.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));root.querySelector('[data-cl-path-title]').textContent=path.title;root.querySelector('[data-cl-path-copy]').textContent=path.copy;sceneUpdate();});
+ const futurePaths=root.querySelector('[data-cl-future-paths]');futurePaths.hidden=false;
+ const originals=[...root.querySelectorAll('[data-cl-resource]')].map(el=>({el,title:el.querySelector('h3').textContent,copy:el.querySelector('p:last-child').textContent}));
+ const futureRoles={client:'Accès utilisateur au futur projet.',ingress:'Domaine, HTTPS et authentification à définir selon le public du projet.',app:'Service applicatif à concevoir et à tester avant déploiement.',sql:'Base et rôles propres au projet, avec migrations et restauration à vérifier.',blob:'Espace documentaire et droits dédiés si le projet en a besoin.',registry:'Artefacts du projet, images distinctes et versions identifiables.',identity:'Droits limités à chaque service, sans réutiliser les privilèges de l’application pilote.',admin:'Administration et migrations avec un rôle distinct du runtime.',jobs:'Traitements séparés de l’API ; jobs bornés ou services continus selon leur durée.',mcp:'Outils exposés sur un périmètre contrôlé ; accès durables à valider.'};
+ function changePath(e){const b=e.target.closest('[data-cl-path]');if(!b)return;path=selectCloudPath(b.dataset.clPath);
+  root.querySelectorAll('[data-cl-path]').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));
+  root.querySelector('[data-cl-path-title]').textContent=path.title;root.querySelector('[data-cl-path-copy]').textContent=path.copy;
+  root.querySelector('[data-cl-projection-status]').hidden=!path.planned;
+  root.dataset.clMode=path.planned?'projection':'documented';
+  const flatButton=root.querySelector('[data-cl-flat]');if(path.planned&&flat)flatButton.click();flatButton.disabled=!!path.planned;
+  root.querySelector('.cl-scene-caption').textContent=path.planned?'PROJECTION / '+path.key.toUpperCase()+' / NON DÉPLOYÉE':'LABORATOIRE AZURE / VUE PÉDAGOGIQUE';
+  originals.forEach(({el,title,copy})=>{const key=el.dataset.clResource;el.querySelector('h3').textContent=path.planned?(path.labels[key]||title):title;el.querySelector('p:last-child').textContent=path.planned?'Projection / Non déployée. '+futureRoles[key]:copy;});
+  resourceControls.querySelectorAll('button').forEach(el=>el.disabled=!!path.planned&&!path.nodes.includes(el.dataset.clSelect));
+  choose(path.nodes.includes(selection)?selection:'app');sceneUpdate();
+ }
+ paths.addEventListener('click',changePath);futurePaths.addEventListener('click',changePath);
  const stateControls=root.querySelector('[data-cl-state-controls]');stateControls.hidden=false;
  stateControls.addEventListener('click',e=>{const b=e.target.closest('[data-cl-state]');if(!b)return;const s=cloudState(b.dataset.clState);stateControls.querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)));root.querySelector('[data-cl-replicas]').textContent=String(s.replicas);root.querySelector('[data-cl-runtime]').textContent=s.mode==='sleep'?'Aucune réplique web dans cet exemple':s.mode==='restart'?'Nouvelle instance illustrative':'Réplique illustrative en activité';root.querySelector('[data-cl-state-grid]').dataset.mode=s.mode;root.querySelector('[data-cl-state-verdict]').textContent=s.mode==='sleep'?'Le code web ne tourne plus dans cet exemple. PostgreSQL et Blob restent durables ; leurs ressources et leurs coûts ne sont pas arrêtés.':s.mode==='restart'?'L’instance web redémarre avec la même base et les mêmes documents. Ce schéma ne démontre ni les droits d’accès ni la réussite d’un redémarrage réel.':'La réplique exécute l’application ; PostgreSQL et Blob conservent les données indépendamment.';});
  const viewport=root.querySelector('[data-cl-viewport]'),canvas=root.querySelector('[data-cl-canvas]'),fallback=root.querySelector('[data-cl-fallback]');
@@ -42,10 +56,10 @@ export async function initCloudLab(){
  function box(w,h,d,color,parent,x=0,y=0,z=0){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material(color));mesh.renderOrder=3;mesh.position.set(x,y,z);parent.add(mesh);return mesh;}
  function outline(mesh,color=gold){const line=new THREE.LineSegments(new THREE.EdgesGeometry(mesh.geometry),new THREE.LineBasicMaterial({color,transparent:true,opacity:.55}));mesh.add(line);return line;}
  function label(text,parent,y=2.1,scale=3){
-  if(vector){const anchor=new THREE.Object3D();anchor.position.y=y;parent.add(anchor);const el=document.createElement('span');el.textContent=text;el.dataset.mobile=/^\d{2}/.test(text)?text.slice(0,2):text.startsWith('DNS')?'SQL PRIVÉ':'VNET';labelLayer.append(el);vectorLabels.push({anchor,el});return anchor;}
+  if(vector){const anchor=new THREE.Object3D();anchor.position.y=y;parent.add(anchor);const el=document.createElement('span');el.textContent=text;el.dataset.mobile=/^\d{2}/.test(text)?text.slice(0,2):text.startsWith('DNS')?'SQL PRIVÉ':'VNET';labelLayer.append(el);anchor.userData.labelElement=el;vectorLabels.push({anchor,el});return anchor;}
   const c=document.createElement('canvas');c.width=640;c.height=100;const ctx=c.getContext('2d');ctx.fillStyle='#0c1914d9';ctx.fillRect(0,0,640,100);ctx.strokeStyle='#c9b57a77';ctx.strokeRect(1,1,638,98);ctx.font='500 29px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f0e2bd';ctx.fillText(text,320,50);
   const texture=new THREE.CanvasTexture(c);texture.colorSpace=THREE.SRGBColorSpace;
-  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));sprite.scale.set(scale,scale/6.4,1);sprite.position.y=y;parent.add(sprite);return sprite;
+  const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:texture,transparent:true,depthTest:false}));sprite.scale.set(scale,scale/6.4,1);sprite.position.y=y;sprite.userData.labelCanvas=c;sprite.userData.labelTexture=texture;parent.add(sprite);return sprite;
  }
  const base=box(21,.2,15,0x1e3023,rig,0,-.65,0);base.renderOrder=-10;outline(base);
  const network=box(11.9,.05,12.5,0x2b4230,rig,2.4,-.51,0);network.renderOrder=-9;outline(network,0x80a28d);
@@ -73,14 +87,14 @@ export async function initCloudLab(){
   // Invisible hit volume lets mouse/touch selection complement the DOM controls.
   const hit=new THREE.Mesh(new THREE.BoxGeometry(2.5,2.2,1.9),new THREE.MeshBasicMaterial({visible:false}));hit.position.y=.6;hit.userData.key=key;group.add(hit);selectables.push(hit);
   const marker=new THREE.Mesh(new THREE.TorusGeometry(1.25,.025,6,64),new THREE.MeshBasicMaterial({color:gold}));marker.rotation.x=-Math.PI/2;marker.position.y=-.1;group.add(marker);
-  label(labels[key],group,key==='registry'?1.85:2.05,key==='app'?3.5:3.05);
-  nodes[key]={group,line,marker,materials};
+  const nodeLabel=label(labels[key],group,key==='registry'?1.85:2.05,key==='app'?3.5:3.05);
+  nodes[key]={group,line,marker,materials,label:nodeLabel,labelText:labels[key]};
  });
  const connections=[
   ['http1','client','ingress',false,'traffic'],['http2','ingress','app',false,'traffic'],['sql','app','sql',false,'traffic'],['blob','app','blob',false,'traffic'],
   ['image','registry','app',false,'image'],['jobImage','registry','jobs',false,'image'],['mcpImage','registry','mcp',false,'image'],
   ['pull','identity','registry',false,'identity'],['exec','admin','app',false,'traffic'],['jobBlob','jobs','blob',false,'traffic'],
-  ['agentMcp','jobs','mcp',true,'recipe'],['mcpSql','mcp','sql',true,'recipe']
+  ['dispatch','app','jobs',true,'recipe'],['agentMcp','jobs','mcp',true,'recipe'],['mcpSql','mcp','sql',true,'recipe']
  ];
  connections.forEach(([id,a,b,dashed,kind],i)=>{
   const p=new THREE.Vector3(...positions[a]),q=new THREE.Vector3(...positions[b]);p.y=.02;q.y=.02;
@@ -100,8 +114,11 @@ export async function initCloudLab(){
   let fit=0;for(const x of [-11,11])for(const y of [-1,3.8])for(const z of [-8,8]){const p=new THREE.Vector3(x,y,z),depth=p.dot(n);fit=Math.max(fit,depth+Math.abs(p.dot(right))/tanX,depth+Math.abs(p.dot(up))/tanY);}
   distance=fit*1.04*zoom;camera.position.copy(n.multiplyScalar(distance));camera.lookAt(0,0,0);
  }
- function draw(){if(!lost&&!flat){cameraPosition();renderer.render(scene,camera);if(vector){scene.updateMatrixWorld();vectorLabels.forEach(({anchor,el})=>{const p=anchor.getWorldPosition(new THREE.Vector3()).project(camera);el.style.left=`${(p.x+1)*width/2}px`;el.style.top=`${(-p.y+1)*height/2}px`;});}}}
- function update(){Object.entries(nodes).forEach(([key,node])=>{const active=path.nodes.includes(key);node.line.material.opacity=active?.8:.15;node.marker.visible=key===selection;node.materials.forEach(m=>{m.emissive.setHex(key===selection?0x51421a:0x000000);m.emissiveIntensity=.3;});});edgeObjects.forEach(e=>{e.line.material.opacity=path.edges.includes(e.id)?e.dashed?.8:.9:.06;e.line.material.linewidth=path.edges.includes(e.id)?2:1;e.pulse.visible=path.edges.includes(e.id)&&!e.dashed;});draw();}sceneUpdate=update;
+ function draw(){if(!lost&&!flat){cameraPosition();renderer.render(scene,camera);if(vector){scene.updateMatrixWorld();vectorLabels.forEach(({anchor,el})=>{let parent=anchor,shown=true;while(parent){if(!parent.visible)shown=false;parent=parent.parent;}el.hidden=!shown;const p=anchor.getWorldPosition(new THREE.Vector3()).project(camera);el.style.left=`${(p.x+1)*width/2}px`;el.style.top=`${(-p.y+1)*height/2}px`;});}}}
+ function update(){privateLabel.visible=!path.planned||path.nodes.includes('sql');Object.entries(nodes).forEach(([key,node])=>{const active=path.nodes.includes(key);node.group.visible=!path.planned||active;
+ const text=path.labels?.[key]||labels[key];
+ if(text!==node.labelText){node.labelText=text;const el=node.label.userData.labelElement;if(el){el.textContent=text;el.dataset.mobile=key==='app'?(path.key==='practitioner'?'ASTRO':path.key.toUpperCase()):({jobs:'WORKERS',mcp:'MCP',registry:'ACR',sql:'BASE',blob:'DOCS',identity:'DROITS',client:'WEB',ingress:'HTTPS',admin:'ADMIN'}[key]||key.toUpperCase());}else{const c=node.label.userData.labelCanvas,ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);ctx.fillStyle='#0c1914d9';ctx.fillRect(0,0,640,100);ctx.strokeStyle='#c9b57a77';ctx.strokeRect(1,1,638,98);ctx.font='500 27px monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#f0e2bd';ctx.fillText(text,320,50);node.label.userData.labelTexture.needsUpdate=true;}}
+ node.line.material.opacity=active?.8:.15;node.marker.visible=key===selection;node.materials.forEach(m=>{m.emissive.setHex(key===selection?0x51421a:0x000000);m.emissiveIntensity=.3;});});edgeObjects.forEach(e=>{e.line.visible=e.id!=='dispatch'||path.key==='orpheus';e.line.material.opacity=path.edges.includes(e.id)?e.dashed?.8:.9:.06;e.line.material.linewidth=path.edges.includes(e.id)?2:1;e.pulse.visible=path.edges.includes(e.id)&&!e.dashed;});draw();}sceneUpdate=update;
  function resize(){const rect=viewport.getBoundingClientRect();width=Math.max(1,rect.width);height=Math.max(1,rect.height);renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();draw();}
  function allowed(){return !lost&&!flat&&visible&&!document.hidden&&document.documentElement.dataset.motion==='on';}
  function tick(t){raf=0;if(!allowed())return;if(vector&&t-lastDraw<90){raf=requestAnimationFrame(tick);return;}lastDraw=t;if(last)time+=Math.min((t-last)/1000,.05);last=t;edgeObjects.forEach(e=>{e.pulse.position.copy(e.curve.getPoint((time*.16+e.phase)%1));});draw();raf=requestAnimationFrame(tick);}

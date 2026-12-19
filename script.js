@@ -92,5 +92,5 @@ if (document.querySelector('[data-oa-root]')) {
 }
 
 if (document.querySelector('[data-cl-root]')) {
- import('./js/cloud-lab.js?v=4.17.4').then(({initCloudLab}) => initCloudLab());
+ import('./js/cloud-lab.js?v=4.21').then(({initCloudLab}) => initCloudLab());
 }

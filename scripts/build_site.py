@@ -182,9 +182,9 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   {metadata(key,title,description,canonical,PROJECTS,POOLS)}
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{prefix}css/site.css?v=4.20">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.20">
-  <script type="module" src="{prefix}script.js?v=4.20"></script>
+  <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.21">
+  <script type="module" src="{prefix}script.js?v=4.21"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
