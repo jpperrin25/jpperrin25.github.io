@@ -67,4 +67,8 @@ Cloud Lab : trois parcours prospectifs dans la scène Three.js (PILOTIS, Pratici
 
 ## ATLAS IT LAB — étude de cas systèmes et réseaux
 
-La fiche présente le laboratoire pédagogique hybride validé le 31/12/2026 : trois VM Debian, réseau isolé, Ansible idempotent, restauration Restic locale/Azure et MCP privé en lecture seule. La topologie SVG est schématique et anonymisée. Elle ne contient pas d’adresse réseau réelle, jeton, identifiant de tunnel ou données personnelles. Le code et les preuves publiques sont dans le dépôt ATLAS IT LAB.
+La fiche présente le laboratoire pédagogique hybride validé le 31/12/2026 : trois VM Debian opérationnelles et trois FRESH indépendantes (déploiement et rejeu idempotent validés), réseau isolé, Ansible idempotent, restauration Restic locale/Azure et MCP privé en lecture seule. La topologie SVG est schématique et anonymisée. Elle ne contient pas d’adresse réseau réelle, jeton, identifiant de tunnel ou données personnelles. Le code et les preuves publiques sont dans le dépôt ATLAS IT LAB.
+
+### Visualisation hybride et simulations d’incident
+
+La fiche ATLAS comporte une carte Three.js locale avec contrôle de la vue, un repli statique SVG et quatre parcours (nominal, HTTP, DNS, Restic). Le modèle `js/atlas-model.js` contient uniquement des états fictifs et des étapes de diagnostic ; aucune commande ni requête au lab réel. Les parcours restent utilisables sans rendu 3D. Le visuel de couverture est généré par `scripts/atlas_cover.py` puis exporté en WebP 1600 × 900.

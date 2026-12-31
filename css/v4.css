@@ -1251,3 +1251,6 @@ html[data-motion="on"] .capture-viewer[open] { animation: capture-open .25s ease
 .sf-story,.sf-chapter,.sf-gantt-block{min-width:0}.sf-final-gantt-scroll{max-width:100%;width:100%;box-sizing:border-box}
 
 .cl-future-paths{border:1px solid var(--cl-border);padding:1.5rem;margin-block:2rem;background:linear-gradient(125deg,#d3bd910b,transparent)}.cl-future-paths p{max-width:65rem}.cl-projection-status{padding:1rem 1.25rem;border-left:3px solid var(--gold);background:#d3bd9112;color:var(--gold)}.cl-case[data-cl-mode="projection"] .cl-viewport{outline:1px dashed var(--gold);outline-offset:-1px}.cl-resource-controls button:disabled{opacity:.35;cursor:default}
+
+/* ATLAS original 16:9 cover remains uncropped in the project catalogue. */
+.v4 .project-card .art-atlas-it-lab img,.v4 .project-card:hover .art-atlas-it-lab img{object-fit:contain;transform:none!important}

@@ -94,3 +94,7 @@ if (document.querySelector('[data-oa-root]')) {
 if (document.querySelector('[data-cl-root]')) {
  import('./js/cloud-lab.js?v=4.21').then(({initCloudLab}) => initCloudLab());
 }
+
+if(document.querySelector('[data-atlas-root]')) {
+ import('./js/atlas.js?v=1').then(({initAtlas})=>initAtlas());
+}
