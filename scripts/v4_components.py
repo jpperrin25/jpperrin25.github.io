@@ -23,7 +23,7 @@ def page_ribbon(page, prefix, projects):
  if page == 'projets':
   def film_frame(p):
    attrs=' class="film-atlas"' if p['slug']=='atlas-it-lab' else ''
-   height=169 if p['slug']=='atlas-it-lab' else 200
+   height=200
    return f'<a{attrs} href="{prefix}html/projet-{p["slug"]}.html"><img src="{prefix}assets/projects/{p["image"]}" alt="" width="300" height="{height}" loading="lazy"><span>{escape(p["name"])}</span><small>Découvrir ↗</small></a>'
   frames=''.join(film_frame(p) for p in projects)
   # One accessible copy; the duplicate is decorative and cannot receive focus.

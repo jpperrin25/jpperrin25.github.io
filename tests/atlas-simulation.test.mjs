@@ -16,5 +16,5 @@ test('isolated incidents preserve unrelated services and require verification', 
 test('published page exposes accessible local-only incident controls and portrait art',()=>{
  const p=read('html/projet-atlas-it-lab.html');
  for(const key of ['normal','http','dns','restore']) assert.match(p,new RegExp(`data-atlas-scenario="${key}"`));
- assert.match(p,/data-atlas-next/);assert.match(p,/data-atlas-reset/);assert.match(p,/Simulation pédagogique/);assert.match(p,/aria-live="polite"/);assert.match(p,/data-atlas-canvas/);assert.match(p,/css\/atlas\.css/);assert.match(p,/atlas-it-lab-cover\.webp/);
+ assert.match(p,/data-atlas-next/);assert.match(p,/data-atlas-reset/);assert.match(p,/Simulation pédagogique/);assert.match(p,/aria-live="polite"/);assert.match(p,/data-atlas-canvas/);assert.match(p,/css\/atlas\.css/);assert.match(p,/atlas-it-lab-cinematic\.webp/);
 });

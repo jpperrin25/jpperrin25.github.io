@@ -75,7 +75,7 @@ PROJECTS.append(dict(slug='cloud-lab',name='Personal Cloud Lab · Azure',categor
  need='Faire fonctionner une application conteneurisée dans un environnement cloud compréhensible et exploitable.',work=[],lesson='Relier développement, réseau, données et exploitation.',next='Valider les accès de service durables et consolider la reproductibilité.',repo=None))
 
 # ATLAS is an independent educational lab; no personal or production network data.
-PROJECTS.insert(0, dict(slug='atlas-it-lab', name='ATLAS IT LAB', category='infra reseau', label='DevOps & réseaux · Projet personnel', state='MVP hybride validé', stack=['Debian','Ansible','nftables','Restic','Azure Blob','Python / MCP','GitHub Actions'], image='atlas-it-lab-cover.webp',
+PROJECTS.insert(0, dict(slug='atlas-it-lab', name='ATLAS IT LAB', category='infra reseau', label='DevOps & réseaux · Projet personnel', state='MVP hybride validé', stack=['Debian','Ansible','nftables','Restic','Azure Blob','Python / MCP','GitHub Actions'], image='atlas-it-lab-cinematic.webp',
  title='Administrer, automatiser, sécuriser et restaurer.',
  description='Un laboratoire de SI de PME : réseau segmenté, configuration reproductible, supervision, sauvegarde Azure et observateur IA privé.',
  need='Passer d’exercices isolés à une infrastructure cohérente, dont je peux expliquer les choix, reproduire la configuration et démontrer la résilience.',
@@ -155,7 +155,7 @@ def tags(values):
 
 def art(p, prefix, large=False):
  if p['image']:
-  return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp", "-v39.webp")) else 270 if p["slug"] in ("pilotis","atlas-it-lab") else 320 if p["slug"]=="site-praticienne" else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
+  return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp", "-v39.webp")) else 270 if p["slug"]=="pilotis" else 320 if p["slug"] in ("site-praticienne","atlas-it-lab") else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
  if p['slug']=='jobboard':
   return '<div class="project-art art-jobboard" role="img" aria-label="Schéma du parcours de recrutement"><div class="blueprint-top"><span>JOBBOARD</span><span>PARCOURS UTILISATEURS</span></div><div class="jobboard-mark">Des profils.<br>Des opportunités.</div><div class="role-flow"><span>Candidat</span><span>Offre</span><span>Recruteur</span></div><span class="art-caption">Application Symfony · PostgreSQL</span></div>'
  if p['slug']=='popeye':
@@ -193,7 +193,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
   <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
-{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=1">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
+{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

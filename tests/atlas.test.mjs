@@ -22,6 +22,6 @@ test('ATLAS is discoverable in both DevOps and Réseaux and retains its clickabl
  const atlas=cards.find(([, , body])=>body.includes('projet-atlas-it-lab.html'));
  assert.ok(atlas);assert.deepEqual(atlas[1].split(' ').sort(),['infra','reseau']);
  const film=page.split('class="ribbon ribbon-film"')[1];
- assert.ok(film);assert.equal([...film.matchAll(/<a class="film-atlas" href="\.\.\/html\/projet-atlas-it-lab\.html"><img src="\.\.\/assets\/projects\/atlas-it-lab-cover\.webp"/g)].length,2);
+ assert.ok(film);assert.equal([...film.matchAll(/<a class="film-atlas" href="\.\.\/html\/projet-atlas-it-lab\.html"><img src="\.\.\/assets\/projects\/atlas-it-lab-cinematic\.webp"/g)].length,2);
  assert.match(film,/aria-hidden="true" inert/);
 });
