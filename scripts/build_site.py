@@ -74,6 +74,15 @@ PROJECTS.append(dict(slug='cloud-lab',name='Personal Cloud Lab · Azure',categor
  title='Comprendre ce qui fait tourner le code.',description='Un socle Azure personnel pour préparer l’hébergement de mes sites et outils : conteneurs, données persistantes, réseau et administration.',
  need='Faire fonctionner une application conteneurisée dans un environnement cloud compréhensible et exploitable.',work=[],lesson='Relier développement, réseau, données et exploitation.',next='Valider les accès de service durables et consolider la reproductibilité.',repo=None))
 
+# ATLAS is an independent educational lab; no personal or production network data.
+PROJECTS.insert(0, dict(slug='atlas-it-lab', name='ATLAS IT LAB', category='infra ia', label='Systèmes & réseaux · Projet personnel', state='MVP hybride validé', stack=['Debian','Ansible','nftables','Restic','Azure Blob','Python / MCP','GitHub Actions'], image='atlas-it-lab.svg',
+ title='Administrer, automatiser, sécuriser et restaurer.',
+ description='Un laboratoire de SI de PME : réseau segmenté, configuration reproductible, supervision, sauvegarde Azure et observateur IA privé.',
+ need='Passer d’exercices isolés à une infrastructure cohérente, dont je peux expliquer les choix, reproduire la configuration et démontrer la résilience.',
+ work=['Construction de trois VM Debian et d’une passerelle filtrante, avec réseau de gestion séparé des deux LAN de données.','Déploiement Ansible par SSH, second passage sans changement et reconstruction de deux clones de démonstration.','Supervision DNS/HTTP, incidents contrôlés, sauvegarde Restic chiffrée et restauration vérifiée localement puis depuis Azure Blob.','Observateur Python MCP à trois outils en lecture seule, accessible via un tunnel privé ChatGPT ; contrôle CI et scan de secrets.'],
+ lesson='Apprendre à relier le réseau, les services, la sécurité, l’automatisation et le diagnostic, en vérifiant les résultats plutôt qu’en multipliant les technologies.',
+ next='Approfondir la reconstruction sur un autre hôte, la supervision multi-sites et les architectures VPN ; pas de revendication de disponibilité en production.',repo=GITHUB+'/ATLAS-IT-LAB'))
+
 POOLS = [
  dict(slug='web',name='Piscine Web',category='web',label='Epitech · Développement web',state='Apprentissages & exercices',stack=['HTML','CSS','JavaScript','PHP'],image='piscine-web-v39.webp',
  title='De la structure d’une page à ses interactions.',
@@ -201,7 +210,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
 
 def home(prefix):
  return f'''<section class="home-hero wrap"><div class="hero-eyebrow"><p class="eyebrow">Développement web & logiciel</p><span class="location">Rennes · Bretagne</span></div><h1>Le sens du terrain.<br><em>La force du code.</em></h1><p class="hero-intro">Je suis Jean-Philippe Perrin, développeur en formation MSc chez Epitech. Je relie plus de dix ans d’expérience métier à la conception d’applications web, de logiciels et d’outils utiles.</p><div class="hero-actions"><a class="button" href="{prefix}html/projets.html">Découvrir mes projets</a><a class="button button-quiet" href="{prefix}html/contact.html">Me contacter</a></div><div class="hero-bottom"><p><strong>Une alternance pour construire la suite.</strong><br>À partir de janvier 2027 · 3 semaines en entreprise / 1 semaine en formation</p><a class="text-link" href="{prefix}html/a-propos.html">Découvrir mon parcours</a></div></section>
- <section class="section wrap" aria-labelledby="selected-title"><div class="section-title" data-reveal><div><p class="eyebrow">Du besoin à la réalisation</p><h2 id="selected-title">Des projets qui racontent<br>ma façon de travailler.</h2></div><a class="text-link" href="{prefix}html/projets.html">Tous les projets</a></div><div class="projects-grid">{''.join(project_card(p,prefix) for p in PROJECTS[:2])}</div></section>
+ <section class="section wrap" aria-labelledby="selected-title"><div class="section-title" data-reveal><div><p class="eyebrow">Du besoin à la réalisation</p><h2 id="selected-title">Des projets qui racontent<br>ma façon de travailler.</h2></div><a class="text-link" href="{prefix}html/projets.html">Tous les projets</a></div><div class="projects-grid">{''.join(project_card(p,prefix) for p in [p for p in PROJECTS if p['slug'] in ('jobboard','pilotis')])}</div></section>
  <section class="approach-section section" aria-labelledby="approach-title"><div class="wrap approach-layout"><div data-reveal><p class="eyebrow">Une méthode qui se construit</p><h2 id="approach-title">Comprendre avant de coder.<br>Vérifier avant de livrer.</h2><p>Mon expérience m’a appris à poser les bonnes questions. Mes projets m’apprennent à les traduire en données, en interfaces et en logiciels.</p><a class="text-link" href="{prefix}html/competences.html">Mes compétences en pratique</a></div><ol class="approach-list"><li data-reveal><span>Comprendre</span><p>Partir des usages et des contraintes du terrain.</p></li><li data-reveal><span>Structurer</span><p>Organiser les données, les responsabilités et les parcours.</p></li><li data-reveal><span>Construire & vérifier</span><p>Développer, tester, documenter et améliorer.</p></li></ol></div></section>
  <section class="section wrap about-preview" data-reveal><img src="{prefix}assets/portrait.jpg" alt="Jean-Philippe Perrin" width="600" height="800" loading="lazy"><div><p class="eyebrow">Une nouvelle expertise. Une expérience déjà solide.</p><h2>Je change de métier.<br>Je garde mon exigence.</h2><p>Hôtellerie, restauration, événementiel : j’ai appris à prendre des responsabilités, coordonner et garder le cap. Aujourd’hui, je mets cette même énergie dans le développement.</p><a class="text-link" href="{prefix}html/experience.html">Ce que le terrain m’a appris</a></div></section>{cta(prefix)}'''
 
@@ -226,6 +235,9 @@ def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'
 
 def case(p,prefix,pool=False):
+ if not pool and p["slug"] == "atlas-it-lab":
+  from atlas_case import atlas_case
+  return atlas_case(prefix)
  if not pool and p["slug"] == "cloud-lab":
   from cloud_lab_case import cloud_lab_case
   return cloud_lab_case(prefix)
@@ -270,7 +282,7 @@ DESCRIPTIONS={
  'a-propos':'Du terrain à la technologie : le parcours de Jean-Philippe Perrin, étudiant en Pré-MSc Informatique chez Epitech Rennes.',
  'experience':'Une expérience en hôtellerie, restauration et événementiel au service du développement de solutions utiles.',
  'competences':'Java, Symfony, Spring Boot, TypeScript, PostgreSQL, Docker : les compétences mises en pratique dans mes projets.',
- 'projets':'Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, Chocolatine, ORPHEUS AI, Smart Fridge et Personal Cloud Lab Azure : découvrez mes projets.',
+ 'projets':'ATLAS IT LAB, Jobboard, PILOTIS, site de praticienne, Java/LibGDX, Popeye, Chocolatine, ORPHEUS AI, Smart Fridge et Personal Cloud Lab Azure : découvrez mes projets.',
  'piscine-epitech':'Piscine Web, Java et SysAdmin : mes apprentissages et exercices Epitech, avec leurs dépôts GitHub publics.',
  'contact':'Contactez Jean-Philippe Perrin pour une alternance ou un échange professionnel : formulaire, e-mail et téléphone.'}
 for key,builder in BUILDERS.items():

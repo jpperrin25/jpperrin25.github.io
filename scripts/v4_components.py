@@ -51,10 +51,10 @@ def enhance(key, content, prefix, projects):
   start=content.index('<section class="section wrap" aria-labelledby="selected-title">')
   end=content.index('<section class="approach-section',start)
   chapters=[]
-  for p in [projects[0],projects[1],next(p for p in projects if p['slug']=='popeye')]:
+  for p in [next(p for p in projects if p['slug']==slug) for slug in ('jobboard','pilotis','popeye')]:
    demo = f'<a class="button" href="{p["demo"]}">Voir la démo JobBoard</a>' if p.get('demo') else ''
    chapters.append(f'<article class="chapter" data-chapter="{p["slug"]}"><a class="chapter-preview" href="{prefix}html/projet-{p["slug"]}.html" aria-label="Découvrir {p["name"]}"><img src="{prefix}assets/projects/{home_image(p)}" alt="" width="1536" height="1024" loading="lazy"></a><p class="eyebrow">{p["label"]}</p><h3>{p["name"]}</h3><p>{p["description"]}</p><a class="text-link" href="{prefix}html/projet-{p["slug"]}.html">Découvrir le projet</a>{demo}</article>')
-  visuals=''.join(f'<a class="chapter-image" href="{prefix}html/projet-{p["slug"]}.html" aria-label="Découvrir {p["name"]}" data-chapter-image="{p["slug"]}"><img src="{prefix}assets/projects/{home_image(p)}" alt="" width="1536" height="1024" loading="lazy"></a>' for p in [projects[0],projects[1],next(p for p in projects if p['slug']=='popeye')])
+  visuals=''.join(f'<a class="chapter-image" href="{prefix}html/projet-{p["slug"]}.html" aria-label="Découvrir {p["name"]}" data-chapter-image="{p["slug"]}"><img src="{prefix}assets/projects/{home_image(p)}" alt="" width="1536" height="1024" loading="lazy"></a>' for p in [next(p for p in projects if p['slug']==slug) for slug in ('jobboard','pilotis','popeye')])
   gallery=f'''<section class="chapter-section wrap section" aria-labelledby="selected-title"><div class="section-title"><div><p class="eyebrow">Du besoin à la réalisation</p><h2 id="selected-title">Des idées qui<br><em>prennent forme.</em></h2></div><a class="text-link" href="{prefix}html/projets.html">Tous les projets</a></div><div class="chapter-layout"><div class="chapter-copy">{''.join(chapters)}</div><div class="chapter-stage">{visuals}<span class="stage-caption">Concevoir. Construire. Faire fonctionner.</span></div></div></section>'''
   content=content[:start]+page_ribbon('index',prefix,projects)+gallery+content[end:]
  if page == 'a-propos':
