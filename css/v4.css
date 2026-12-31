@@ -1254,3 +1254,6 @@ html[data-motion="on"] .capture-viewer[open] { animation: capture-open .25s ease
 
 /* ATLAS original 16:9 cover remains uncropped in the project catalogue. */
 .v4 .project-card .art-atlas-it-lab img,.v4 .project-card:hover .art-atlas-it-lab img{object-fit:contain;transform:none!important}
+
+/* Keep the original ATLAS artwork whole inside the scrolling film. */
+.film-track .film-atlas img{object-fit:contain;background:#102027;transform:none!important}

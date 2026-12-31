@@ -21,7 +21,11 @@ def page_ribbon(page, prefix, projects):
    rows.append(f'<div class="ribbon-track" aria-hidden="true"><div>{phrase}</div><div>{phrase}</div></div>')
   return '<div class="ribbon ribbon-stack" role="group" aria-label="Backend, web, données et infrastructure">'+''.join(rows)+'</div>'
  if page == 'projets':
-  frames=''.join(f'<a href="{prefix}html/projet-{p["slug"]}.html"><img src="{prefix}assets/projects/{p["image"]}" alt="" width="300" height="200" loading="lazy"><span>{escape(p["name"])}</span><small>Découvrir ↗</small></a>' for p in projects)
+  def film_frame(p):
+   attrs=' class="film-atlas"' if p['slug']=='atlas-it-lab' else ''
+   height=169 if p['slug']=='atlas-it-lab' else 200
+   return f'<a{attrs} href="{prefix}html/projet-{p["slug"]}.html"><img src="{prefix}assets/projects/{p["image"]}" alt="" width="300" height="{height}" loading="lazy"><span>{escape(p["name"])}</span><small>Découvrir ↗</small></a>'
+  frames=''.join(film_frame(p) for p in projects)
   # One accessible copy; the duplicate is decorative and cannot receive focus.
   return '<div class="ribbon ribbon-film" role="group" aria-label="Les projets en images"><div class="film-track"><div>'+frames+'</div><div aria-hidden="true" inert>'+frames+'</div></div></div>'
  if page == 'piscine-epitech':

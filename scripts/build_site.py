@@ -70,12 +70,12 @@ PROJECTS.insert(5, dict(slug='chocolatine',name='Chocolatine',category='infra',l
  lesson='Ce travail me fait aborder la qualité comme un processus : décider ce qui doit être contrôlé, quand et avec quel résultat attendu.',
  next='Compléter le workflow, vérifier les scénarios de réussite et d’échec, puis ajouter le lien du dépôt public.',repo=None))
 
-PROJECTS.append(dict(slug='cloud-lab',name='Personal Cloud Lab · Azure',category='infra',label='Cloud & DevOps · Projet personnel',state='Socle cloud personnel en développement',stack=['Microsoft Azure','Docker','PostgreSQL','Blob Storage','Entra / RBAC'],image='cloud-lab-azure-v2.webp',
+PROJECTS.append(dict(slug='cloud-lab',name='Personal Cloud Lab · Azure',category='infra reseau',label='Cloud & DevOps · Projet personnel',state='Socle cloud personnel en développement',stack=['Microsoft Azure','Docker','PostgreSQL','Blob Storage','Entra / RBAC'],image='cloud-lab-azure-v2.webp',
  title='Comprendre ce qui fait tourner le code.',description='Un socle Azure personnel pour préparer l’hébergement de mes sites et outils : conteneurs, données persistantes, réseau et administration.',
  need='Faire fonctionner une application conteneurisée dans un environnement cloud compréhensible et exploitable.',work=[],lesson='Relier développement, réseau, données et exploitation.',next='Valider les accès de service durables et consolider la reproductibilité.',repo=None))
 
 # ATLAS is an independent educational lab; no personal or production network data.
-PROJECTS.insert(0, dict(slug='atlas-it-lab', name='ATLAS IT LAB', category='infra ia', label='Systèmes & réseaux · Projet personnel', state='MVP hybride validé', stack=['Debian','Ansible','nftables','Restic','Azure Blob','Python / MCP','GitHub Actions'], image='atlas-it-lab-cover.webp',
+PROJECTS.insert(0, dict(slug='atlas-it-lab', name='ATLAS IT LAB', category='infra reseau', label='DevOps & réseaux · Projet personnel', state='MVP hybride validé', stack=['Debian','Ansible','nftables','Restic','Azure Blob','Python / MCP','GitHub Actions'], image='atlas-it-lab-cover.webp',
  title='Administrer, automatiser, sécuriser et restaurer.',
  description='Un laboratoire de SI de PME : réseau segmenté, configuration reproductible, supervision, sauvegarde Azure et observateur IA privé.',
  need='Passer d’exercices isolés à une infrastructure cohérente, dont je peux expliquer les choix, reproduire la configuration et démontrer la résilience.',
@@ -192,7 +192,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="canonical" href="{canonical}">
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
-  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.22">
+  <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
 {'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=1">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
@@ -229,7 +229,7 @@ def skills(prefix):
  return content+f'</div><p class="skills-footnote">Ces technologies reflètent mes apprentissages et mes mises en pratique. Leur niveau dépend du projet ; mes fiches précisent ce qui est réalisé, en développement ou envisagé.</p></div>{cta(prefix)}'
 
 def projects(prefix):
- return heading('Projets','Des idées.<br>Du code. <em>Des usages.</em>','Des projets pédagogiques et personnels pour explorer le développement, les données, l’infrastructure et la conception de solutions métier.')+f'''<section class="wrap section-top" aria-label="Catalogue des projets"><div class="project-filters" data-project-filters hidden><span>Explorer par domaine</span><div class="filter-buttons">{''.join(f'<button type="button" data-project-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','Tous'),('web','Web & Full Stack'),('logiciel','Logiciel'),('infra','DevOps'),('metier','Métier'),('ia','IA')])}</div></div><p class="filter-status" data-filter-status role="status" aria-live="polite">{len(PROJECTS)} projets à découvrir</p><div class="projects-grid">{''.join(project_card(p,prefix,2) for p in PROJECTS)}</div></section>{cta(prefix)}'''
+ return heading('Projets','Des idées.<br>Du code. <em>Des usages.</em>','Des projets pédagogiques et personnels pour explorer le développement, les données, l’infrastructure et la conception de solutions métier.')+f'''<section class="wrap section-top" aria-label="Catalogue des projets"><div class="project-filters" data-project-filters hidden><span>Explorer par domaine</span><div class="filter-buttons">{''.join(f'<button type="button" data-project-filter="{key}" aria-pressed="{str(key=="all").lower()}">{label}</button>' for key,label in [('all','Tous'),('web','Web & Full Stack'),('logiciel','Logiciel'),('infra','DevOps'),('reseau','Réseaux'),('metier','Métier'),('ia','IA')])}</div></div><p class="filter-status" data-filter-status role="status" aria-live="polite">{len(PROJECTS)} projets à découvrir</p><div class="projects-grid">{''.join(project_card(p,prefix,2) for p in PROJECTS)}</div></section>{cta(prefix)}'''
 
 def piscine(prefix):
  return heading('Piscine Epitech','Trois domaines.<br>Un socle qui se construit.','Les piscines sont des périodes de pratique intensive : des exercices pour explorer le Web, Java et les systèmes, puis réutiliser ces acquis dans mes projets.') + f'<section class="wrap section-top" aria-label="Les trois piscines Epitech"><div class="projects-grid">'+''.join(project_card(p,prefix,2,pool=True) for p in POOLS)+f'</div></section>{cta(prefix)}'

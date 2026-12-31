@@ -14,3 +14,14 @@ test('ATLAS case is listed, indexed, anonymized and factual', () => {
  assert.doesNotMatch(page, /(?:\b192\.168\.\d+\.\d+\b|\bsk-[A-Za-z0-9_-]+|tunnel_[a-f0-9]+)/);
  assert.match(read('assets/projects/atlas-it-lab.svg'), /Restic chiffré hors site/);
 });
+
+test('ATLAS is discoverable in both DevOps and Réseaux and retains its clickable film image',()=>{
+ const page=read('html/projets.html');
+ assert.match(page, /data-project-filter="reseau"[^>]*>Réseaux<\/button>/);
+ const cards=[...page.matchAll(/<article class="project-card" data-project-category="([^"]+)"[^>]*>(.*?)<\/article>/gs)];
+ const atlas=cards.find(([, , body])=>body.includes('projet-atlas-it-lab.html'));
+ assert.ok(atlas);assert.deepEqual(atlas[1].split(' ').sort(),['infra','reseau']);
+ const film=page.split('class="ribbon ribbon-film"')[1];
+ assert.ok(film);assert.equal([...film.matchAll(/<a class="film-atlas" href="\.\.\/html\/projet-atlas-it-lab\.html"><img src="\.\.\/assets\/projects\/atlas-it-lab-cover\.webp"/g)].length,2);
+ assert.match(film,/aria-hidden="true" inert/);
+});
