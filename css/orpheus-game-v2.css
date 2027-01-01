@@ -58,7 +58,7 @@
 .gm-v2 .gm-v2-hero-capture { position:relative; isolation:isolate; display:grid; align-self:center; min-width:0; margin:0; border-top:1px solid var(--gold); border-bottom:1px solid var(--line); padding-block:.8rem; }
 .gm-v2 .gm-v2-hero-capture::before { content:""; position:absolute; inset:-5% -5%; z-index:-1; background:radial-gradient(ellipse,#52878842,transparent 71%); pointer-events:none; }
 .gm-v2 .gm-v2-hero-capture .gm-v2-hero-frame { background:#091720; padding:7px; border:1px solid #6c92917a; }
-.gm-v2 .gm-v2-hero-capture img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.gm-v2 .gm-v2-hero-capture img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:contain; }
 .gm-v2 .gm-v2-hero-capture figcaption { display:flex; flex-wrap:wrap; gap:.3rem .6rem; justify-content:space-between; }
 .gm-v2 .gm-v2-hero-capture figcaption strong { color:var(--gold); font-size:.75rem; letter-spacing:.07em; font-weight:400; }
 @media(max-width:62rem) { .gm-v2-title-grid { grid-template-columns:minmax(0,1fr); gap:1.5rem; } .gm-v2 .gm-v2-heading .gm-v2-title-grid h1 { font-size:clamp(3rem,9vw,6rem); } }
@@ -69,7 +69,7 @@
 .gm-v2 .gm-v2-map h3 { margin:.75rem 0 1rem; }
 .gm-v2 .gm-v2-map > p:not(.eyebrow) { max-width:52rem; margin-bottom:1.75rem; }
 /* V2.1 — original sprite poses presented as motion studies, optional stills. */
-.gm-v2 .gm-v21-motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-block:1.75rem 2rem}
+.gm-v2 .gm-v21-motion-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-block:1.75rem 2rem}
 .gm-v2 .gm-v21-motion-grid article{min-width:0;border-top:1px solid var(--gold);padding-top:1rem}
 .gm-v2 .gm-v21-motion-grid h3{margin:.8rem 0 .4rem}
 .gm-v2 .gm-sprite-stage{min-height:290px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#355054 0,#152b32 35%,#091822 74%);border:1px solid var(--game-line);position:relative;isolation:isolate}
@@ -90,3 +90,7 @@
 .gm-v2 .gm-game-host{border:1px solid #86d2ca80;background:#03070b;box-shadow:0 12px 48px #0005;margin:1.25rem 0}
 .gm-v2 .gm-game-host iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#03070b}
 .gm-v2 .gm-game-host[hidden],.gm-v2 .gm-play-stop[hidden]{display:none}
+
+.gm-v2 .gm-morph-spin{animation:gm-morph-roll 4s linear infinite}
+@keyframes gm-morph-roll{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.gm-v2 .gm-morph-spin{animation:none}}

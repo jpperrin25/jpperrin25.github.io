@@ -32,7 +32,7 @@ PROJECTS = [
  work=['Conception d’une architecture de pages et d’une identité visuelle cohérente.','Développement avec Astro et TypeScript, HTML sémantique et CSS responsive.','Travail sur le référencement, la qualité du code et l’intégration prévue de Calendly.'],
  lesson='Ce projet me fait travailler la relation entre intention graphique, lecture, accessibilité et maintenabilité du code.',
  next='Affiner les contenus et les parcours, vérifier les écrans et finaliser la prise de rendez-vous.',repo=None),
- dict(slug='metroidvania',name='ORPHEUS · Néréide-7',category='logiciel',label='Game development · Refonte personnelle',state='V2.2 · Alpha jouable en ligne',stack=['Godot 4.8','GDScript','Physique 2D','JSON','Tests moteur'],image='metroidvania-v2-capture.webp',
+ dict(slug='metroidvania',name='ORPHEUS · Néréide-7',category='logiciel',label='Game development · Refonte personnelle',state='V2.3 · Alpha jouable en ligne',stack=['Godot 4.8','GDScript','Physique 2D','JSON','Tests moteur'],image='metroidvania-v23-cinematic.webp',
  title='Un signal perdu. Un monde à déchiffrer.',
  description='Refonte personnelle jouable dans le navigateur : quatre biomes, vingt salles, cinq boss à phases, guidage, conduits physiques et tactile sous Godot 4.8.',
  need='Transformer le prototype Epitech Java en une campagne 2D personnelle interconnectée, dont les capacités, les combats et les sauvegardes peuvent être vérifiés.',
@@ -154,8 +154,8 @@ def tags(values):
  return '<ul class="tags" aria-label="Technologies et domaines">'+''.join('<li>'+escape(x)+'</li>' for x in values)+'</ul>'
 
 def art(p, prefix, large=False):
- if p['slug']=='metroidvania' and p['image']=='metroidvania-v2-capture.webp':
-  return f'<figure class="project-art art-metroidvania"><img src="{prefix}assets/projects/{p["image"]}" alt="Capture du jeu ORPHEUS Néréide-7 V2, salle de stase" width="480" height="320" loading="{"eager" if large else "lazy"}"><figcaption>Capture réelle du jeu · recadrage 3:2</figcaption></figure>'
+ if p['slug']=='metroidvania' and p['image']=='metroidvania-v23-cinematic.webp':
+  return f'<figure class="project-art art-metroidvania"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration originale ORPHEUS Néréide-7, armure et ruines extraterrestres" width="480" height="320" loading="{"eager" if large else "lazy"}"><figcaption>Illustration originale · ORPHEUS V2.3</figcaption></figure>'
  if p['image']:
   return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp", "-v39.webp")) else 270 if p["slug"]=="pilotis" else 320 if p["slug"] in ("site-praticienne","atlas-it-lab") else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
  if p['slug']=='jobboard':
@@ -195,7 +195,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
   <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
-{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=2">' + chr(10) + '  <script type="module" src="'+prefix+'js/orpheus-play.js?v=1"></script>' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
+{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=3">' + chr(10) + '  <script type="module" src="'+prefix+'js/orpheus-play.js?v=1"></script>' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

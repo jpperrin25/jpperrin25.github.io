@@ -11,7 +11,7 @@ test('Metroidvania case presents the V2 alpha separately from the historical tea
  assert.match(html,/Travail réalisé en binôme à Epitech/);
  assert.match(html,/pas une sortie commerciale/);
  assert.match(html,/ORPHEUS AI.*projet séparé/);
- assert.match(html,/121 \/ 121/);
+ assert.match(html,/126 \/ 126/);
  assert.match(html,/5 \/ 5/);
  assert.match(html,/feature\/orpheus-v2\/v2/);
  assert.doesNotMatch(html,/APERÇU RECOMPOSÉ/);
@@ -30,9 +30,11 @@ test('Catalog, sharing metadata and film ribbon point to the V2 game, not ORPHEU
  const html=file('html/projet-metroidvania.html');
  assert.match(listing,/ORPHEUS · Néréide-7/);
  assert.match(listing,/ORPHEUS AI/);
- assert.match(listing,/Capture réelle du jeu · recadrage 3:2/);
- assert.match(listing,/href="[^"]*projet-metroidvania\.html"><img src="[^"]*metroidvania-v2-capture\.webp"/);
- assert.match(html,/og:image[^>]*metroidvania-v2-capture\.webp/);
+ assert.match(listing,/Illustration originale · ORPHEUS V2.3/);
+ assert.match(listing,/href="[^"]*projet-metroidvania\.html"><img src="[^"]*metroidvania-v23-cinematic\.webp"/);
+ assert.match(html,/og:image[^>]*metroidvania-v23-cinematic\.webp/);
+ assert.match(html,/ILLUSTRATION CONCEPTUELLE · V2.3/);
+ assert.ok(existsSync(new URL('assets/projects/metroidvania-v23-cinematic.webp',root)));
  assert.doesNotMatch(listing,/Jeu 2D · Metroidvania/);
 });
 
@@ -44,8 +46,10 @@ test('V2.1 animated sprite showcase and reduced-motion stills are present',()=>{
   assert.match(html,new RegExp(kind+'\\.webp'));
  }
  assert.match(html,/prefers-reduced-motion/);
+ assert.ok(existsSync(new URL('assets/projects/game-v2/hero-morph.svg',root)));
+ assert.match(html,/hero-morph\.svg/);
  assert.match(html,/poses originales du jeu/);
- for(const name of ['pause','game-over','controls','journal','morph-tunnel','touch','boss-phase']) {
+ for(const name of ['pause','game-over','controls','journal','morph-tunnel','touch','boss-phase','cannon-fire','enemy-warning']) {
   assert.ok(existsSync(new URL('assets/projects/game-v2/'+name+'.webp',root)),name);
   assert.match(html,new RegExp('href="[^"]*game-v2/'+name+'\\.webp" data-ch-preview'));
  }

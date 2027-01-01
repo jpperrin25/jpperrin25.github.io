@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="shell" cx=".35" cy=".2" r=".85">
+      <stop offset="0" stop-color="#a8adaf"/><stop offset=".36" stop-color="#445461"/><stop offset=".72" stop-color="#212934"/><stop offset="1" stop-color="#0b121b"/>
+    </radialGradient>
+    <linearGradient id="plate" x1="0" x2=".8" y1="0" y2="1">
+      <stop offset="0" stop-color="#e7d8b8"/><stop offset=".3" stop-color="#aaa08c"/><stop offset=".65" stop-color="#6b706c"/><stop offset="1" stop-color="#242b33"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#8696a0"/><stop offset=".44" stop-color="#33434f"/><stop offset=".75" stop-color="#141d26"/><stop offset="1" stop-color="#65727a"/>
+    </linearGradient>
+    <radialGradient id="reactor">
+      <stop offset="0" stop-color="#e1fff4"/><stop offset=".36" stop-color="#79f8de"/><stop offset=".67" stop-color="#13a9ad"/><stop offset="1" stop-color="#183138"/>
+    </radialGradient>
+  </defs>
+  <circle cx="64" cy="64" r="61" fill="#0b141a" stroke="#859a9a" stroke-width="2"/>
+  <circle cx="64" cy="64" r="58" fill="url(#shell)" stroke="#242b32" stroke-width="3"/>
+  <g fill="url(#plate)" stroke="#131d24" stroke-width="3" stroke-linejoin="round">
+    <path d="M47 8L74 7 95 19 96 39 76 48 51 35 33 37 25 22Z"/>
+    <path d="M119 46L122 67 112 92 94 99 79 82 86 55 102 35Z"/>
+    <path d="M78 119L55 120 33 107 34 88 52 79 78 92 92 89 101 105Z"/>
+    <path d="M9 80L6 58 16 35 34 29 49 46 41 73 25 92Z"/>
+  </g>
+  <g fill="url(#metal)" stroke="#101c23" stroke-width="2">
+    <path d="M31 39L52 33 77 48 84 54 74 75 55 83 36 67Z"/>
+    <path d="M95 21L104 29 110 39 96 53 89 50 95 40Z"/>
+    <path d="M17 89L25 83 35 91 33 103 43 112 28 102Z"/>
+    <path d="M108 80L114 73 111 88 99 96 85 91 84 86 98 85Z"/>
+  </g>
+  <g fill="none" stroke="#d7bf87" stroke-width="1.8" opacity=".85">
+    <path d="M35 21L50 12 70 11 89 22"/><path d="M109 49L117 65 108 88"/><path d="M95 104L76 115 56 116 40 104"/><path d="M18 45L12 60 17 75"/>
+  </g>
+  <g fill="none" stroke="#1b454c" stroke-width="6" stroke-linecap="round">
+    <path d="M54 10L45 31 51 35"/><path d="M113 56L91 61 85 55"/><path d="M74 118L83 97 77 91"/><path d="M12 73L34 68 42 73"/>
+  </g>
+  <g fill="none" stroke="#74e9d8" stroke-width="3" stroke-linecap="round">
+    <path d="M54 10L45 31 51 35"/><path d="M113 56L91 61 85 55"/><path d="M74 118L83 97 77 91"/><path d="M12 73L34 68 42 73"/>
+  </g>
+  <circle cx="64" cy="64" r="22" fill="#253b46" stroke="#171e28" stroke-width="4"/>
+  <circle cx="64" cy="64" r="18" fill="url(#metal)" stroke="#b09b78" stroke-width="2"/>
+  <path d="M64 49L77 57 77 72 64 79 51 72 51 57Z" fill="#132229" stroke="#61ddcf" stroke-width="2"/>
+  <circle cx="64" cy="64" r="9" fill="url(#reactor)"/>
+  <g fill="#c7c7b2" stroke="#26343d" stroke-width="1.2"><circle cx="64" cy="43" r="2.4"/><circle cx="85" cy="64" r="2.4"/><circle cx="64" cy="85" r="2.4"/><circle cx="43" cy="64" r="2.4"/></g>
+  <path d="M16 48Q26 20 55 10" fill="none" stroke="#eff4dc" stroke-width="2.5" opacity=".27" stroke-linecap="round"/>
+</svg>
