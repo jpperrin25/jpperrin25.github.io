@@ -72,3 +72,27 @@ La fiche présente le laboratoire pédagogique hybride validé le 31/12/2026 : t
 ### Visualisation hybride et simulations d’incident
 
 La fiche ATLAS comporte une carte Three.js locale avec contrôle de la vue, un repli statique SVG et quatre parcours (nominal, HTTP, DNS, Restic). Le modèle `js/atlas-model.js` contient uniquement des états fictifs et des étapes de diagnostic ; aucune commande ni requête au lab réel. Les parcours restent utilisables sans rendu 3D. Le visuel de couverture actuel est une illustration originale générée de style néoclassique méditerranéen, harmonisée avec les autres couvertures du portfolio (marbre, or et vert olive), exportée en WebP 1536 × 1024. La première illustration isométrique et son générateur sont conservés comme archive ; les cartes pédagogiques restent anonymisées.
+
+## ORPHEUS — Néréide-7 / Lost Signal V2 alpha
+
+La fiche personnelle présente la refonte Godot 4.8, GDScript et Compatibility,
+distincte de la V1 Epitech conçue en binôme sur Java / LibGDX. Les neuf captures
+de 1280 × 720 proviennent du viewport réellement exécuté le 1er janvier 2027 sur
+l'alpha locale ; elles ne sont pas des recompositions Web. La carte correspond à un état de progression préparé pour la capture, pas une partie humaine enregistrée sans interruption. Le visuel partagé dans
+le catalogue et le bandeau est un recadrage 3:2 de la salle A01, explicitement
+identifié comme tel. La feuille de style spécifique n'affecte pas les autres fiches.
+
+La recette automatisée du projet de jeu a validé 103 assertions moteur, 5 tests
+du graphe et 5 contrôles des ressources. Cela ne remplace ni une recette humaine
+complète de gameplay, ni un benchmark de performances. Aucune exécution du jeu
+n'est requise pour naviguer dans le portfolio.
+
+Pour renouveler les captures à partir d'une véritable exécution du jeu :
+
+```sh
+python3 scripts/sync_orpheus_v2_captures.py /chemin/vers/ORPHEUS-V2/v2/screenshots
+python3 -B scripts/build_site.py
+python3 -B scripts/check_site.py
+python3 -B scripts/check_seo.py
+node --test tests/*.test.mjs
+```

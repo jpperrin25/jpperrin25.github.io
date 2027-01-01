@@ -32,13 +32,13 @@ PROJECTS = [
  work=['Conception d’une architecture de pages et d’une identité visuelle cohérente.','Développement avec Astro et TypeScript, HTML sémantique et CSS responsive.','Travail sur le référencement, la qualité du code et l’intégration prévue de Calendly.'],
  lesson='Ce projet me fait travailler la relation entre intention graphique, lecture, accessibilité et maintenabilité du code.',
  next='Affiner les contenus et les parcours, vérifier les écrans et finaliser la prise de rendez-vous.',repo=None),
- dict(slug='metroidvania',name='Jeu 2D · Metroidvania',category='logiciel',label='Java · Jeu & création',state='En développement',stack=['Java','LibGDX','Sprites','Tiled'],image='metroidvania-v35.webp',
- title='Explorer une autre façon de développer.',
- description='Un jeu d’exploration 2D pour travailler les états, les collisions, les animations et l’organisation des ressources.',
- need='Construire une expérience de jeu avec des déplacements, des interactions et un univers visuel cohérent.',
- work=['Structuration du projet Java / LibGDX et des systèmes de jeu.','Travail sur le gameplay, les collisions, les sprites et les séquences d’animation.','Expérimentation d’un workflow assisté par IA pour préparer, extraire et classer des assets.'],
- lesson='Le temps réel impose de penser autrement : événements, états, ressources et performances doivent fonctionner ensemble.',
- next='Consolider les mécaniques et assembler des scènes jouables. Le visuel de présentation exprime l’intention du projet.',repo=None),
+ dict(slug='metroidvania',name='ORPHEUS · Néréide-7',category='logiciel',label='Game development · Refonte personnelle',state='V2 · Alpha jouable',stack=['Godot 4.8','GDScript','Physique 2D','JSON','Tests moteur'],image='metroidvania-v2-capture.webp',
+ title='Un signal perdu. Un monde à déchiffrer.',
+ description='Refonte personnelle jouable du metroidvania : quatre biomes, vingt salles, cinq boss et une progression data-driven sous Godot 4.8.',
+ need='Transformer le prototype Epitech Java en une campagne 2D personnelle interconnectée, dont les capacités, les combats et les sauvegardes peuvent être vérifiés.',
+ work=['Moteur Godot 4.8/GDScript, collisions, caméra bornée et système de combat.','Vingt salles originales, quatre biomes, quatre secrets, quatre pouvoirs et vingt archives.','Persistance locale, vérification du graphe et recette moteur automatisée.'],
+ lesson='Le temps réel impose de relier états, collisions, ressources, tests et conception des niveaux.',
+ next='Affiner les animations et l’équilibrage avec des playtests humains. Alpha jouable, pas un jeu commercial finalisé.',repo=None),
  dict(slug='popeye',name='Popeye',category='infra',label='DevOps · Projet réalisé en solo',state='Cinq services intégrés',stack=['Docker Compose','Python','Java','Node.js','Redis','PostgreSQL'],image='popeye-v39.webp',
  title='Faire fonctionner les services ensemble.',
  description='La conteneurisation d’une application de vote distribuée, depuis le vote jusqu’à l’affichage des résultats.',
@@ -110,7 +110,7 @@ POOLS = [
 # Public destinations verified against GitHub on 7 December 2026.
 for project in PROJECTS:
  if project['slug'] == 'popeye': project['repo'] = GITHUB+'/popeye'
- if project['slug'] == 'metroidvania': project['repo'] = GITHUB+'/2d-game'
+ if project['slug'] == 'metroidvania': project['repo'] = GITHUB+'/2d-game/tree/feature/orpheus-v2/v2'
  if project['slug'] == 'chocolatine':
   project['repo'] = GITHUB+'/chocolatine'
   project['next'] = 'Explorer les scénarios de validation et lancer la version fonctionnelle depuis le dépôt public.'
@@ -154,6 +154,8 @@ def tags(values):
  return '<ul class="tags" aria-label="Technologies et domaines">'+''.join('<li>'+escape(x)+'</li>' for x in values)+'</ul>'
 
 def art(p, prefix, large=False):
+ if p['slug']=='metroidvania' and p['image']=='metroidvania-v2-capture.webp':
+  return f'<figure class="project-art art-metroidvania"><img src="{prefix}assets/projects/{p["image"]}" alt="Capture du jeu ORPHEUS Néréide-7 V2, salle de stase" width="480" height="320" loading="{"eager" if large else "lazy"}"><figcaption>Capture réelle du jeu · recadrage 3:2</figcaption></figure>'
  if p['image']:
   return f'<figure class="project-art art-{p["slug"]}"><img src="{prefix}assets/projects/{p["image"]}" alt="Illustration de présentation du projet {escape(p["name"])}" width="480" height="{320 if p["image"].endswith(("-v33.webp", "-v35.webp", "-v39.webp")) else 270 if p["slug"]=="pilotis" else 320 if p["slug"] in ("site-praticienne","atlas-it-lab") else 480}" loading="{"eager" if large else "lazy"}"><figcaption>Visuel conceptuel · présentation du projet</figcaption></figure>'
  if p['slug']=='jobboard':
@@ -193,7 +195,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
   <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
-{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
+{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=1">' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -221,7 +223,7 @@ def experience(prefix):
  return heading('Expérience','Un nouveau métier.<br>Des réflexes déjà ancrés.','Mon parcours opérationnel nourrit ma façon d’aborder les projets : écouter, organiser, anticiper et tenir compte des contraintes réelles.')+f'''<div class="wrap experience-layout section-top"><aside class="experience-note"><p class="eyebrow">Le fil conducteur</p><h2>Faire le lien entre<br>besoin et solution.</h2><p>Du terrain à Epitech, je garde une même attention à la fiabilité et à l’expérience des personnes.</p><a class="text-link" href="{prefix}html/competences.html">Le socle technique actuel</a></aside><div class="timeline"><article data-reveal><p class="eyebrow">Aujourd’hui · Epitech Rennes</p><h2>Développement & projets informatiques</h2><p>Pré-MSc Informatique : programmation orientée objet, développement web, données et projets en équipe. En parallèle, je développe mes propres projets pour approfondir l’architecture, l’UX et l’automatisation.</p><a class="text-link" href="{prefix}html/projets.html">Voir les mises en pratique</a></article><article data-reveal><p class="eyebrow">2022 – 2025 · Beelat Agency / Catherine & Co</p><h2>Management opérationnel & événementiel</h2><p>Coordination d’opérations et logistique événementielle en Provence-Alpes-Côte d’Azur. Préparation des ressources, respect des délais et adaptation aux imprévus.</p><p class="transfer">Ce que j’en garde : des priorités claires, la coordination et le sens des responsabilités.</p></article><article data-reveal><p class="eyebrow">Hôtellerie & restauration</p><h2>Achats, approvisionnements & stocks</h2><p>Suivi des commandes, relation fournisseurs, réception et contrôle des livraisons, inventaires et analyse des écarts. Une expérience concrète des coûts, des flux et de la continuité d’activité.</p><p class="transfer">Ce que j’en fais : concevoir des outils métier à partir de situations vécues, comme PILOTIS.</p></article><article data-reveal><p class="eyebrow">Plus de dix ans de pratique professionnelle</p><h2>Service, exigence & travail collectif</h2><p>Des environnements où la qualité du service dépend de l’attention aux détails et de la coopération. Des habitudes que je transpose dans ma nouvelle carrière.</p><p class="transfer">Ce que j’apporte : maturité professionnelle, adaptabilité et engagement.</p></article></div></div>{cta(prefix)}'''
 
 def skills(prefix):
- groups=[('Développer la logique','Java · PHP · Symfony · Spring Boot','POO, interfaces, génériques, design patterns, réflexion et annotations. Développement backend et organisation de la logique métier.','Java / LibGDX & Jobboard','metroidvania'),('Concevoir les interfaces','HTML · CSS · JavaScript · TypeScript','Interfaces responsive, HTML sémantique et UX. Mise en pratique avec Astro, React / Next.js et les outils de leur environnement.','Site de praticienne','site-praticienne'),('Structurer les données','PostgreSQL · JPA / Hibernate · Flyway','Modélisation, persistance et évolution du schéma de données. Relier les informations aux besoins d’une application.','PILOTIS','pilotis'),('Faire fonctionner ensemble','Docker · Git · GitHub · Linux','Environnements de développement, conteneurisation, collaboration et documentation. Comprendre les dépendances entre services.','Popeye','popeye'),('Vérifier & améliorer','JUnit · Mockito · Astro Check · Prettier','Tests, débogage et vérifications de qualité selon les projets. Rendre un code plus lisible, maintenable et compréhensible.','Mes projets techniques','jobboard'),('Explorer de nouveaux usages','Data / BI · IA · Automatisation','Domaines d’exploration nourris par mon expérience métier. Cadrer les usages et les limites avant d’élargir une solution.','ORPHEUS AI & Smart Fridge','orpheus')]
+ groups=[('Développer la logique','Java · PHP · Symfony · Spring Boot','POO, interfaces, génériques, design patterns, réflexion et annotations. Développement backend et organisation de la logique métier.','ORPHEUS (Java / Godot) & Jobboard','metroidvania'),('Concevoir les interfaces','HTML · CSS · JavaScript · TypeScript','Interfaces responsive, HTML sémantique et UX. Mise en pratique avec Astro, React / Next.js et les outils de leur environnement.','Site de praticienne','site-praticienne'),('Structurer les données','PostgreSQL · JPA / Hibernate · Flyway','Modélisation, persistance et évolution du schéma de données. Relier les informations aux besoins d’une application.','PILOTIS','pilotis'),('Faire fonctionner ensemble','Docker · Git · GitHub · Linux','Environnements de développement, conteneurisation, collaboration et documentation. Comprendre les dépendances entre services.','Popeye','popeye'),('Vérifier & améliorer','JUnit · Mockito · Astro Check · Prettier','Tests, débogage et vérifications de qualité selon les projets. Rendre un code plus lisible, maintenable et compréhensible.','Mes projets techniques','jobboard'),('Explorer de nouveaux usages','Data / BI · IA · Automatisation','Domaines d’exploration nourris par mon expérience métier. Cadrer les usages et les limites avant d’élargir une solution.','ORPHEUS AI & Smart Fridge','orpheus')]
  content=heading('Compétences','Un socle plus large.<br>Des preuves dans les projets.','Je développe un profil polyvalent : comprendre les usages, concevoir une interface, structurer les données et faire fonctionner les différentes parties d’une application.')
  content+='<div class="wrap section-top"><div class="skills-grid">'
  for title,stack,desc,link,slug in groups:
