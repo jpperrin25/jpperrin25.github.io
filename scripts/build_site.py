@@ -32,9 +32,9 @@ PROJECTS = [
  work=['Conception d’une architecture de pages et d’une identité visuelle cohérente.','Développement avec Astro et TypeScript, HTML sémantique et CSS responsive.','Travail sur le référencement, la qualité du code et l’intégration prévue de Calendly.'],
  lesson='Ce projet me fait travailler la relation entre intention graphique, lecture, accessibilité et maintenabilité du code.',
  next='Affiner les contenus et les parcours, vérifier les écrans et finaliser la prise de rendez-vous.',repo=None),
- dict(slug='metroidvania',name='ORPHEUS · Néréide-7',category='logiciel',label='Game development · Refonte personnelle',state='V2 · Alpha jouable',stack=['Godot 4.8','GDScript','Physique 2D','JSON','Tests moteur'],image='metroidvania-v2-capture.webp',
+ dict(slug='metroidvania',name='ORPHEUS · Néréide-7',category='logiciel',label='Game development · Refonte personnelle',state='V2.1 · Alpha jouable en ligne',stack=['Godot 4.8','GDScript','Physique 2D','JSON','Tests moteur'],image='metroidvania-v2-capture.webp',
  title='Un signal perdu. Un monde à déchiffrer.',
- description='Refonte personnelle jouable du metroidvania : quatre biomes, vingt salles, cinq boss et une progression data-driven sous Godot 4.8.',
+ description='Refonte personnelle jouable dans le navigateur : quatre biomes, vingt salles, cinq boss, radar, échelles et grappin sous Godot 4.8.',
  need='Transformer le prototype Epitech Java en une campagne 2D personnelle interconnectée, dont les capacités, les combats et les sauvegardes peuvent être vérifiés.',
  work=['Moteur Godot 4.8/GDScript, collisions, caméra bornée et système de combat.','Vingt salles originales, quatre biomes, quatre secrets, quatre pouvoirs et vingt archives.','Persistance locale, vérification du graphe et recette moteur automatisée.'],
  lesson='Le temps réel impose de relier états, collisions, ressources, tests et conception des niveaux.',
@@ -195,7 +195,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
   <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
-{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=1">' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
+{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=2">' + chr(10) + '  <script type="module" src="'+prefix+'js/orpheus-play.js?v=1"></script>' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

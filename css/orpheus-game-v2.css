@@ -68,3 +68,25 @@
 .gm-v2 .gm-v2-map { border-top:1px solid var(--game-line); margin-top:3rem; padding-top:2rem; }
 .gm-v2 .gm-v2-map h3 { margin:.75rem 0 1rem; }
 .gm-v2 .gm-v2-map > p:not(.eyebrow) { max-width:52rem; margin-bottom:1.75rem; }
+/* V2.1 — original sprite poses presented as motion studies, optional stills. */
+.gm-v2 .gm-v21-motion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2.4rem);margin-block:1.75rem 2rem}
+.gm-v2 .gm-v21-motion-grid article{min-width:0;border-top:1px solid var(--gold);padding-top:1rem}
+.gm-v2 .gm-v21-motion-grid h3{margin:.8rem 0 .4rem}
+.gm-v2 .gm-sprite-stage{min-height:290px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,#355054 0,#152b32 35%,#091822 74%);border:1px solid var(--game-line);position:relative;isolation:isolate}
+.gm-v2 .gm-sprite-stage::before{content:"";position:absolute;inset:13% 17%;z-index:-1;background:repeating-radial-gradient(circle,#8ee6cb16 0 1px,transparent 1px 24px);mask-image:radial-gradient(ellipse,#000 20%,transparent 78%)}
+.gm-v2 .gm-sprite-stage img{width:min(100%,256px);height:auto;display:block;filter:drop-shadow(0 10px 12px #0008)}
+.gm-v2 .gm-motion-toggle{accent-color:#537a69;width:1.1em;height:1.1em;vertical-align:middle;margin:0 .5rem 0 0}
+.gm-v2 .gm-motion-toggle:focus-visible+label{outline:2px solid var(--gold);outline-offset:4px}
+.gm-v2 .gm-sprite-stage .gm-motion-static{display:none}
+.gm-v2 .gm-motion-toggle:checked~.gm-v21-motion-grid .gm-motion-animated{display:none}
+.gm-v2 .gm-motion-toggle:checked~.gm-v21-motion-grid .gm-motion-static{display:block}
+@media(prefers-reduced-motion:reduce){.gm-v2 .gm-sprite-stage .gm-motion-animated{display:none}.gm-v2 .gm-sprite-stage .gm-motion-static{display:block}}
+@media(max-width:42rem){.gm-v2 .gm-v21-motion-grid{grid-template-columns:1fr}.gm-v2 .gm-sprite-stage{min-height:260px}}
+.gm-v2 .gm-live{border-top:1px solid #6c92917a;background:radial-gradient(ellipse at 75% 15%,#244b4b 0,#091721 70%)}
+.gm-v2 .gm-live h2{margin-bottom:1rem}
+.gm-v2 .gm-play-actions{margin-block:1.75rem;align-items:center;gap:1rem;flex-wrap:wrap}
+.gm-v2 .gm-play-actions button{font:inherit;cursor:pointer}
+.gm-v2 .gm-live .gm-note{max-width:70rem}
+.gm-v2 .gm-game-host{border:1px solid #86d2ca80;background:#03070b;box-shadow:0 12px 48px #0005;margin:1.25rem 0}
+.gm-v2 .gm-game-host iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:#03070b}
+.gm-v2 .gm-game-host[hidden],.gm-v2 .gm-play-stop[hidden]{display:none}
