@@ -30,11 +30,11 @@ test('Catalog, sharing metadata and film ribbon point to the V2 game, not ORPHEU
  const html=file('html/projet-metroidvania.html');
  assert.match(listing,/ORPHEUS · Néréide-7/);
  assert.match(listing,/ORPHEUS AI/);
- assert.match(listing,/Illustration originale · ORPHEUS V2.3/);
- assert.match(listing,/href="[^"]*projet-metroidvania\.html"><img src="[^"]*metroidvania-v23-cinematic\.webp"/);
- assert.match(html,/og:image[^>]*metroidvania-v23-cinematic\.webp/);
+ assert.match(listing,/Illustration originale · NÉRÉIDE-7 V2.3/);
+ assert.match(listing,/href="[^"]*projet-metroidvania\.html"><img src="[^"]*nereide-7-v23-cinematic\.webp"/);
+ assert.match(html,/og:image[^>]*nereide-7-v23-cinematic\.webp/);
  assert.match(html,/ILLUSTRATION CONCEPTUELLE · V2.3/);
- assert.ok(existsSync(new URL('assets/projects/metroidvania-v23-cinematic.webp',root)));
+ assert.ok(existsSync(new URL('assets/projects/nereide-7-v23-cinematic.webp',root)));
  assert.doesNotMatch(listing,/Jeu 2D · Metroidvania/);
 });
 

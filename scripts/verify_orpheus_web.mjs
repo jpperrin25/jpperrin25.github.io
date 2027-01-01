@@ -51,7 +51,7 @@ try{
  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});requests=[];
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/html/projet-metroidvania.html'});await waitFor(`!!document.querySelector('[data-orpheus-launch]')`);await delay(600);
  assert(!requests.some(x=>x.includes('index.wasm')),'portfolio does not transfer WASM before launch');
- assert(await ev(`(async()=>{const i=document.querySelector('.gm-v2-hero-capture img');await i.decode();return i.src.includes('metroidvania-v23-cinematic.webp')&&i.naturalWidth===1536&&i.naturalHeight===1024})()`),'exact new cinematic cover loads on project page');
+ assert(await ev(`(async()=>{const i=document.querySelector('.gm-v2-hero-capture img');await i.decode();return i.src.includes('nereide-7-v23-cinematic.webp')&&i.naturalWidth===1536&&i.naturalHeight===1024})()`),'exact new cinematic cover loads on project page');
  assert(await ev(`document.querySelector('[data-orpheus-host]').hidden&&document.querySelector('.gm-motion-animated img').naturalWidth>=0`),'portfolio starts with game closed and motion study available');
  await ev(`document.querySelector('[data-orpheus-launch]').click()`);
  await waitFor(`(()=>{const f=document.querySelector('[data-orpheus-host] iframe');try{return !!f?.contentDocument?.querySelector('#canvas')&&!f.contentDocument.querySelector('#status')}catch{return false}})()`);await delay(600);await shot('portfolio-live');
@@ -64,6 +64,6 @@ try{
  }
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/html/projets.html'});
  await waitFor(`!!document.querySelector('.ribbon-film a[href$="projet-metroidvania.html"] img')`);
- assert(await ev(`(async()=>{const imgs=[...document.querySelectorAll('img[src*="metroidvania-v23-cinematic.webp"]')];for(const i of imgs){i.loading='eager';await i.decode()}return imgs.length>=3&&imgs.every(i=>i.naturalWidth===1536&&i.naturalHeight===1024)})()`),'new cover loads in catalog and both ribbon copies');
+ assert(await ev(`(async()=>{const imgs=[...document.querySelectorAll('img[src*="nereide-7-v23-cinematic.webp"]')];for(const i of imgs){i.loading='eager';await i.decode()}return imgs.length>=3&&imgs.every(i=>i.naturalWidth===1536&&i.naturalHeight===1024)})()`),'new cover loads in catalog and both ribbon copies');
  assert(!errors.length,'no fatal browser errors');assert(!failed.some(x=>x[1].startsWith('http://127.0.0.1')&&!x[1].endsWith('/favicon.ico')),'no missing local files');console.log('Godot console:',logs.filter(x=>/Godot|Renderer|WebGL|ERROR|warning/i.test(x)).slice(0,15));ws.close();
 }finally{chrome.kill('SIGTERM');server.close();await delay(300);await fs.rm(temp,{recursive:true,force:true});}
