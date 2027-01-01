@@ -1,6 +1,6 @@
-Build: ORPHEUS V2.1
-Source: 89325a6cc6224681a1073cd7e5b82dab55f9ca74
+Build: ORPHEUS V2.2
+Source: e6c915e95673bdee59fade0aadbf1d336d74404d
 Godot 4.8 stable / Web single-threaded
 c430d0e8fbfdbb756b1809ef7b5bb5a3131325ed100bd23c8ff9f353129bbd16  index.js
-2e9082790bc273d8e2af52fa29c6d2aa3fc28b09f1a29a69d71c667b81f546a3  index.pck
+e1791adcfe15f607fd5ef2980f9f90f5dff573a8d2e4c49b24a784eaddfb813a  index.pck
 ff9a6dd128625680e56144c68144397c3ae8118f7b4af23ade85e5adee4446e0  index.wasm

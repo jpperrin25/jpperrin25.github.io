@@ -11,7 +11,7 @@ test('Metroidvania case presents the V2 alpha separately from the historical tea
  assert.match(html,/Travail réalisé en binôme à Epitech/);
  assert.match(html,/pas une sortie commerciale/);
  assert.match(html,/ORPHEUS AI.*projet séparé/);
- assert.match(html,/122 \/ 122/);
+ assert.match(html,/121 \/ 121/);
  assert.match(html,/5 \/ 5/);
  assert.match(html,/feature\/orpheus-v2\/v2/);
  assert.doesNotMatch(html,/APERÇU RECOMPOSÉ/);
@@ -45,7 +45,7 @@ test('V2.1 animated sprite showcase and reduced-motion stills are present',()=>{
  }
  assert.match(html,/prefers-reduced-motion/);
  assert.match(html,/poses originales du jeu/);
- for(const name of ['pause','game-over']) {
+ for(const name of ['pause','game-over','controls','journal','morph-tunnel','touch','boss-phase']) {
   assert.ok(existsSync(new URL('assets/projects/game-v2/'+name+'.webp',root)),name);
   assert.match(html,new RegExp('href="[^"]*game-v2/'+name+'\\.webp" data-ch-preview'));
  }

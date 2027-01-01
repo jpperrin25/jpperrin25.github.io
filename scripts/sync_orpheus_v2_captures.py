@@ -7,7 +7,7 @@ root = Path(__file__).resolve().parents[1]
 src = Path(sys.argv[1]).resolve()
 dest = root / "assets/projects/game-v2"
 dest.mkdir(parents=True, exist_ok=True)
-names = ["00-menu","A01","B01","C01","D01","D02","map","A04-wide","B05-tall","pause","game-over","B01-essential","B01-enriched"]
+names = ["00-menu","A01","B01","C01","D01","D02","map","A04-wide","B05-tall","pause","game-over","B01-essential","B01-enriched","controls","journal","morph-tunnel","touch","boss-phase"]
 for name in names:
     image = Image.open(src / (name+".png")).convert("RGB")
     if image.size != (1280,720):
@@ -31,4 +31,4 @@ def loop(name,frames,durations):
     assert check.is_animated and check.n_frames>=3,(name,check.n_frames)
 loop("hero-run",[f"player_run_{i:02d}" for i in range(1,7)],[90]*6)
 loop("hero-jump",["player","player_jump","player_land","player"],[400,510,200,300])
-print("Imported 13 actual viewport screenshots, cropped cover and 2 original pose animations.")
+print("Imported 18 actual viewport screenshots, cropped cover and 2 original pose animations.")

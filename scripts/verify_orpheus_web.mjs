@@ -7,7 +7,7 @@ const root=process.cwd();
 const mime={'.html':'text/html','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2','.wasm':'application/wasm','.pck':'application/octet-stream'};
 const server=http.createServer(async(req,res)=>{try {const relative=new URL(req.url,'http://127.0.0.1').pathname.replace(/^\//,'')||'index.html';const file=path.resolve(root,relative);if(!file.startsWith(root+path.sep))throw Error('bad path');const bytes=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Content-Length':bytes.length});res.end(bytes);}catch{res.writeHead(404);res.end();}});
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;
-const temp=await fs.mkdtemp(path.join(os.tmpdir(),'orpheus-v21-web-'));
+const temp=await fs.mkdtemp(path.join(os.tmpdir(),'orpheus-v22-web-'));
 const chrome=spawn(process.env.CHROME,['--headless=new','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-background-networking','--no-first-run','--no-default-browser-check','--remote-debugging-port=0','--user-data-dir='+temp,'about:blank'],{stdio:['ignore','ignore','pipe']});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 function assert(x,msg){if(!x)throw Error(msg);console.log('PASS',msg);}
@@ -20,16 +20,34 @@ try{
  await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
  const ev=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.value;
  async function waitFor(expr,ms=90000){const t=Date.now();while(Date.now()-t<ms){if(await ev(expr))return;await delay(400);}throw Error('Timeout '+expr+' / status '+await ev(`document.querySelector('#status-notice')?.innerText||''`));}
- async function shot(name){const im=await call('Page.captureScreenshot',{format:'png'});await fs.writeFile('/tmp/orpheus-v21-'+name+'.png',Buffer.from(im.data,'base64'));}
+ async function shot(name){const im=await call('Page.captureScreenshot',{format:'png'});await fs.writeFile('/tmp/orpheus-v22-'+name+'.png',Buffer.from(im.data,'base64'));}
  async function clickAt(x,y){await call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});}
  async function key(code,key,windowsVirtualKeyCode,type){await call('Input.dispatchKeyEvent',{type,code,key,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode});}
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/assets/games/orpheus/index.html'});
  await waitFor(`!!document.querySelector('#canvas')&&!document.querySelector('#status')`);
  await delay(800);assert(await ev('document.querySelector("#canvas").width>500'), 'Godot Web loaded with real canvas and no status error');await shot('web-menu');
- await clickAt(300,320);await delay(600);await shot('web-game');
+ await clickAt(300,354);await delay(600);await shot('web-game');
  await key('KeyD','d',68,'keyDown');await delay(700);await key('KeyD','d',68,'keyUp');await key('Space',' ',32,'keyDown');await delay(180);await key('Space',' ',32,'keyUp');await shot('web-jump');await delay(350);await key('Escape','Escape',27,'keyDown');await key('Escape','Escape',27,'keyUp');await delay(350);await shot('web-pause');
  assert(!errors.length,'Web engine emitted no fatal script/runtime errors');
+ // Browser touch emulation is independent of the native physics test.
+ await call('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:1,mobile:true,screenOrientation:{type:'landscapePrimary',angle:90}});
+ await call('Emulation.setTouchEmulationEnabled',{enabled:true,maxTouchPoints:5});
+ await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/assets/games/orpheus/index.html'});
+ await waitFor(`!!document.querySelector('#canvas')&&!document.querySelector('#status')`);
+ await delay(500);
+ const scale=390/720, off=(844-1280*scale)/2;
+ const point=(x,y,id=0)=>({x:off+x*scale,y:y*scale,id,radiusX:4,radiusY:4,force:1});
+ const tap=async(x,y)=>{await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(x,y)]});await delay(80);await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});};
+ assert(await ev('navigator.maxTouchPoints>=2&&document.querySelector("#canvas").width>500'),'landscape touch-emulated browser loads actual engine');
+ await shot('touch-menu');
+ await tap(300,354);await delay(550);await shot('touch-game');
+ await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(184,625,0)]});await delay(200);
+ await call('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point(184,625,0),point(1190,650,1)]});await delay(300);
+ await shot('touch-move-jump');await call('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await delay(200);
+ await tap(530,45);await delay(300);await shot('touch-atlas');
+ assert(!errors.length,'touch emulation sends two finger input and map without fatal error');
+ await call('Emulation.setTouchEmulationEnabled',{enabled:false});
  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});requests=[];
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/html/projet-metroidvania.html'});await waitFor(`!!document.querySelector('[data-orpheus-launch]')`);await delay(600);
  assert(!requests.some(x=>x.includes('index.wasm')),'portfolio does not transfer WASM before launch');
@@ -41,7 +59,7 @@ try{
  for(const [name,w,h] of [['desktop',1440,1000],['mobile',390,844]]){
   await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:name==='mobile'});await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await delay(200);
   const stats=await ev(`(async()=>{const imgs=[...document.querySelectorAll('.gm-v2-shot img')];for(const i of imgs)i.loading='eager';await Promise.all(imgs.map(i=>i.decode().catch(()=>null)));const width=document.documentElement.clientWidth;const bad=[...document.querySelectorAll('.gm-v2 h1,.gm-v2 h2,.gm-v2 h3,.gm-v2 article,.gm-v2 figure')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.left<-2||r.right>width+2)}).map(el=>el.tagName+el.textContent.slice(0,30));return {width,scroll:document.documentElement.scrollWidth,bad,n:imgs.length,valid:imgs.every(i=>i.naturalWidth===1280&&i.naturalHeight===720),reduce:getComputedStyle(document.querySelector('.gm-motion-static')).display}})()`);
-  console.log(name,JSON.stringify(stats));assert(stats.bad.length===0&&stats.scroll<=stats.width+2&&stats.valid&&stats.n===13&&stats.reduce==='block',name+' responsive gallery and static reduced-motion');
+  console.log(name,JSON.stringify(stats));assert(stats.bad.length===0&&stats.scroll<=stats.width+2&&stats.valid&&stats.n===18&&stats.reduce==='block',name+' responsive gallery and static reduced-motion');
  }
  assert(!errors.length,'no fatal browser errors');assert(!failed.some(x=>x[1].startsWith('http://127.0.0.1')&&!x[1].endsWith('/favicon.ico')),'no missing local files');console.log('Godot console:',logs.filter(x=>/Godot|Renderer|WebGL|ERROR|warning/i.test(x)).slice(0,15));ws.close();
 }finally{chrome.kill('SIGTERM');server.close();await delay(300);await fs.rm(temp,{recursive:true,force:true});}

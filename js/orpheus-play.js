@@ -14,7 +14,7 @@ if(launch&&host&&stop&&status){
   frame.allowFullscreen=true;
   frame.setAttribute('referrerpolicy','same-origin');
   host.hidden=false;stop.hidden=false;launch.textContent='Revenir au jeu';
-  status.textContent='Jeu ouvert. Cliquez dans la fenêtre pour activer le clavier et l’audio après le chargement.';
+  status.textContent='Jeu ouvert. Touchez ou cliquez dans la fenêtre. Sur téléphone, préférez le mode paysage dans un onglet dédié.';
   host.append(frame);frame.focus();
   host.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
  });
