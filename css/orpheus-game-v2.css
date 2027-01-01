@@ -94,3 +94,21 @@
 .gm-v2 .gm-morph-spin{animation:gm-morph-roll 4s linear infinite}
 @keyframes gm-morph-roll{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.gm-v2 .gm-morph-spin{animation:none}}
+
+/* The toolbar stays outside the playable canvas; exiting never reloads it. */
+.gm-v2 .gm-game-toolbar{display:flex;justify-content:flex-end;align-items:center;background:#081720;min-height:44px;padding:2px 6px}
+.gm-v2 .gm-game-fullscreen{min-height:44px;padding:5px 13px;color:#e8f4eb;background:#183731;border:1px solid #93d6c6;border-radius:4px;font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation}
+.gm-v2 .gm-game-fullscreen:focus-visible{outline:2px solid #e8c987;outline-offset:2px}
+.gm-v2 .gm-game-host.is-expanded,
+.gm-v2 .gm-game-host.is-native-fullscreen{display:flex;flex-direction:column;position:fixed;inset:0;z-index:10000;width:100%;height:100vh;height:100dvh;box-sizing:border-box;margin:0;border:0;background:#03070b;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);box-shadow:none}
+.gm-v2 .gm-game-host.is-expanded iframe,
+.gm-v2 .gm-game-host.is-native-fullscreen iframe{flex:1 1 0;min-height:0;width:100%;height:100%;aspect-ratio:auto}
+body.gm-game-expanded{overflow:hidden}
+/* The host lives inside two isolated stacking contexts in the portfolio.
+   Release them only while the non-native expanded mode is active. */
+body.gm-game-expanded main{isolation:auto;animation:none!important}
+body.gm-game-expanded .gm-v2 .gm-live{isolation:auto}
+body.gm-game-expanded .site-header,
+body.gm-game-expanded .motion-control,
+body.gm-game-expanded .reading-progress,
+body.gm-game-expanded .skip-link{visibility:hidden!important;pointer-events:none!important}

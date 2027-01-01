@@ -1,0 +1,4 @@
+#nereide-fullscreen{position:fixed;z-index:20;right:max(6px,env(safe-area-inset-right));top:max(6px,env(safe-area-inset-top));width:44px;height:44px;font:700 24px system-ui;color:#e8f4eb;background:#102e2be8;border:1px solid #a7d8c8;border-radius:7px;cursor:pointer;touch-action:manipulation}
+#nereide-fullscreen:focus-visible{outline:2px solid #ecd09b}
+#nereide-fullscreen-help{position:fixed;z-index:21;top:calc(max(6px,env(safe-area-inset-top)) + 48px);right:max(6px,env(safe-area-inset-right));max-width:min(330px,85vw);background:#102e2bf5;border:1px solid #a7d8c8;border-radius:6px;color:#e8f4eb;padding:10px;font:14px/1.35 system-ui}
+#nereide-fullscreen-help[hidden]{display:none}

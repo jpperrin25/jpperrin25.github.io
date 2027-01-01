@@ -195,7 +195,7 @@ def shell(key,title,description,content,prefix='../',canonical=None):
   <link rel="icon" href="{prefix}assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="{prefix}css/site.css?v=4.21">
   <link rel="stylesheet" href="{prefix}css/v4.css?v=4.23">
-{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=3">' + chr(10) + '  <script type="module" src="'+prefix+'js/orpheus-play.js?v=1"></script>' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
+{'  <link rel="stylesheet" href="'+prefix+'css/atlas.css?v=2">' + chr(10) if canonical.endswith('/projet-atlas-it-lab.html') else ''}{'  <link rel="stylesheet" href="'+prefix+'css/orpheus-game-v2.css?v=4">' + chr(10) + '  <script type="module" src="'+prefix+'js/orpheus-play.js?v=2"></script>' + chr(10) if canonical.endswith('/projet-metroidvania.html') else ''}  <script type="module" src="{prefix}script.js?v=4.22"></script>
 </head>
 <body class="v4" data-page="{page}"><div class="reading-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#contenu">Aller au contenu</a>

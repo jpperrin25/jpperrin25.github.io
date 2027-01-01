@@ -23,10 +23,12 @@ try{
  async function shot(name){const im=await call('Page.captureScreenshot',{format:'png'});await fs.writeFile('/tmp/orpheus-v23-'+name+'.png',Buffer.from(im.data,'base64'));}
  async function clickAt(x,y){await call('Input.dispatchMouseEvent',{type:'mousePressed',x,y,button:'left',clickCount:1});await call('Input.dispatchMouseEvent',{type:'mouseReleased',x,y,button:'left',clickCount:1});}
  async function key(code,key,windowsVirtualKeyCode,type){await call('Input.dispatchKeyEvent',{type,code,key,windowsVirtualKeyCode,nativeVirtualKeyCode:windowsVirtualKeyCode});}
+ if (!process.env.FULLSCREEN_ONLY) {
  await call('Emulation.setDeviceMetricsOverride',{width:1280,height:720,deviceScaleFactor:1,mobile:false});
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/assets/games/orpheus/index.html'});
  await waitFor(`!!document.querySelector('#canvas')&&!document.querySelector('#status')`);
  await delay(800);assert(await ev('document.querySelector("#canvas").width>500'), 'Godot Web loaded with real canvas and no status error');await shot('web-menu');
+ assert(await ev(`!!document.querySelector('#nereide-fullscreen')`),'standalone fullscreen control is available');
  await clickAt(300,354);await delay(600);await shot('web-game');
  await key('KeyD','d',68,'keyDown');await delay(700);await key('KeyD','d',68,'keyUp');await key('Space',' ',32,'keyDown');await delay(180);await key('Space',' ',32,'keyUp');await shot('web-jump');await delay(350);await key('Escape','Escape',27,'keyDown');await key('Escape','Escape',27,'keyUp');await delay(350);await shot('web-pause');
  assert(!errors.length,'Web engine emitted no fatal script/runtime errors');
@@ -48,6 +50,7 @@ try{
  await tap(530,45);await delay(300);await shot('touch-atlas');
  assert(!errors.length,'touch emulation sends two finger input and map without fatal error');
  await call('Emulation.setTouchEmulationEnabled',{enabled:false});
+ }
  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});requests=[];
  await call('Page.navigate',{url:'http://127.0.0.1:'+port+'/html/projet-metroidvania.html'});await waitFor(`!!document.querySelector('[data-orpheus-launch]')`);await delay(600);
  assert(!requests.some(x=>x.includes('index.wasm')),'portfolio does not transfer WASM before launch');
@@ -56,7 +59,28 @@ try{
  await ev(`document.querySelector('[data-orpheus-launch]').click()`);
  await waitFor(`(()=>{const f=document.querySelector('[data-orpheus-host] iframe');try{return !!f?.contentDocument?.querySelector('#canvas')&&!f.contentDocument.querySelector('#status')}catch{return false}})()`);await delay(600);await shot('portfolio-live');
  assert(await ev(`!document.querySelector('[data-orpheus-host]').hidden&&!!document.querySelector('[data-orpheus-host] iframe')`),'Godot embedded directly on portfolio');
- await ev(`document.querySelector('[data-orpheus-stop]').click()`);assert(await ev(`document.querySelector('[data-orpheus-host]').hidden&&!document.querySelector('[data-orpheus-host] iframe')`),'close game removes iframe');
+ const isExpanded=`(()=>{const h=document.querySelector('[data-orpheus-host]');return document.fullscreenElement===h||h.classList.contains('is-expanded')})()`;
+ assert(await ev(`(()=>{const f=document.querySelector('[data-orpheus-host] iframe');window.__gameFrame=f;return !f.contentDocument.querySelector('#nereide-fullscreen')})()`),'embedded game uses only the portfolio fullscreen toolbar');
+ const center=await ev(`(()=>{const b=document.querySelector('[data-orpheus-fullscreen]');b.scrollIntoView({block:'center',behavior:'instant'});const r=b.getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);
+ await clickAt(...center);await waitFor(isExpanded,8000);await delay(450);
+ assert(await ev(`window.__gameFrame===document.querySelector('[data-orpheus-host] iframe')&&document.querySelector('[data-orpheus-fullscreen]').getAttribute('aria-pressed')==='true'`),'fullscreen keeps the identical running game and exit button');
+ console.log('Fullscreen mode:',await ev(`document.fullscreenElement?'native':'expanded'`));await shot('fullscreen-desktop');
+ await ev(`document.querySelector('[data-orpheus-fullscreen]').click()`);await waitFor(`!(${isExpanded})`,8000);
+ // Force the exact no-native-API path on a mobile landscape viewport.
+ await call('Emulation.setDeviceMetricsOverride',{width:844,height:390,deviceScaleFactor:1,mobile:true,screenOrientation:{type:'landscapePrimary',angle:90}});
+ await ev(`Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:false});document.querySelector('[data-orpheus-fullscreen]').click()`);
+ await waitFor(isExpanded,8000);
+ const maxView=await ev(`(()=>{const h=document.querySelector('[data-orpheus-host]'),r=h.getBoundingClientRect();return {w:r.width,h:r.height,vw:innerWidth,vh:innerHeight,x:r.left,y:r.top,same:window.__gameFrame===h.querySelector('iframe'),fallback:h.classList.contains('is-expanded'),locked:document.body.classList.contains('gm-game-expanded')}})()`);
+ console.log('Mobile fallback',JSON.stringify(maxView));
+ assert(maxView.fallback&&maxView.same&&maxView.locked&&Math.abs(maxView.w-maxView.vw)<3&&Math.abs(maxView.h-maxView.vh)<3&&Math.abs(maxView.x)<3&&Math.abs(maxView.y)<3,'iPhone-style fallback fills viewport without reloading or scrolling');
+ const visible=await ev(`(()=>{const b=document.querySelector('[data-orpheus-fullscreen]'),r=b.getBoundingClientRect(),at=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2),f=document.querySelector('[data-orpheus-host] iframe'),fr=f.getBoundingClientRect();return {button:at===b||b.contains(at),game:document.elementFromPoint(fr.x+fr.width/2,fr.y+fr.height/2)===f,header:getComputedStyle(document.querySelector('.site-header')).visibility,motion:getComputedStyle(document.querySelector('.motion-control')).visibility,center:[r.x+r.width/2,r.y+r.height/2]}})()`);
+ console.log('Fullscreen layering',JSON.stringify(visible));
+ assert(visible.button&&visible.game&&visible.header==='hidden'&&visible.motion==='hidden','expanded game and exit button really sit above all portfolio chrome');
+ await shot('fullscreen-mobile-fallback');await clickAt(...visible.center);await waitFor(`!(${isExpanded})`,8000);
+ assert(await ev(`!document.body.classList.contains('gm-game-expanded')&&window.__gameFrame===document.querySelector('[data-orpheus-host] iframe')`),'leaving fallback restores page and preserves the same game');
+ await ev(`delete document.fullscreenEnabled`);await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+
+ await ev(`document.querySelector('[data-orpheus-stop]').click()`);await waitFor(`document.querySelector('[data-orpheus-host]').hidden&&!document.querySelector('[data-orpheus-host] iframe')`,8000);assert(true,'close game removes iframe');
  for(const [name,w,h] of [['desktop',1440,1000],['mobile',390,844]]){
   await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,deviceScaleFactor:1,mobile:name==='mobile'});await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await delay(200);
   const stats=await ev(`(async()=>{const imgs=[...document.querySelectorAll('.gm-v2-shot img')];for(const i of imgs)i.loading='eager';await Promise.all(imgs.map(i=>i.decode().catch(()=>null)));const width=document.documentElement.clientWidth;const bad=[...document.querySelectorAll('.gm-v2 h1,.gm-v2 h2,.gm-v2 h3,.gm-v2 article,.gm-v2 figure')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&(r.left<-2||r.right>width+2)}).map(el=>el.tagName+el.textContent.slice(0,30));return {width,scroll:document.documentElement.scrollWidth,bad,n:imgs.length,valid:imgs.every(i=>i.naturalWidth===1280&&i.naturalHeight===720),reduce:getComputedStyle(document.querySelector('.gm-motion-static')).display}})()`);
